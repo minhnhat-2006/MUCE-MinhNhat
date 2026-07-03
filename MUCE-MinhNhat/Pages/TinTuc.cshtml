@@ -1,0 +1,343 @@
+﻿@page
+@{
+    ViewData["Title"] = "Tin tức & Sự kiện";
+}
+
+<style>
+    /* Tổng quan văn bản */
+    .custom-content-body {
+        color: #334155;
+    }
+
+    /* Tiêu đề chính 28px - Đồng bộ hệ thống */
+    .page-main-title {
+        color: #002147;
+        font-weight: 700;
+        font-size: 28px;
+        margin-top: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .page-divider {
+        height: 3px;
+        width: 60px;
+        background-color: #0d6efd;
+        margin-bottom: 2.5rem;
+    }
+
+    /* Bộ nút lọc hình chữ nhật vuông vức, tách rời */
+    .filter-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+        background: #ffffff;
+        color: #002147;
+        border: 1px solid #002147;
+        padding: 10px 22px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 0px !important;
+        transition: all 0.2s ease-in-out;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #002147;
+            color: #ffffff !important;
+            border-color: #002147;
+        }
+
+    /* Thẻ hiển thị lưới tin tức */
+    .news-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        overflow: hidden;
+        height: 100%;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05) !important;
+        }
+
+    .news-img-placeholder {
+        width: 100%;
+        height: 220px;
+        background-color: #f1f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #94a3b8;
+        font-size: 15px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .news-body {
+        padding: 1.25rem;
+    }
+
+    .news-title {
+        font-size: 18px !important;
+        font-weight: 600;
+        color: #1e293b;
+        line-height: 1.5;
+        margin-bottom: 0.75rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .news-link {
+        color: #1e293b;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+        .news-link:hover {
+            color: #002147;
+        }
+
+    .news-date {
+        font-size: 14px;
+        color: #94a3b8;
+        font-weight: 500;
+    }
+
+    /* Tinh chỉnh nội dung hiển thị trong Popup (Modal) tối giản */
+    .custom-modal .modal-content {
+        border-radius: 6px;
+        border: none;
+    }
+
+    .custom-modal .modal-header {
+        background-color: #f8fafc;
+        border-bottom: 1px solid #e2e8f0;
+        color: #002147;
+    }
+
+    .custom-modal .modal-title {
+        font-weight: 700;
+        font-size: 20px;
+    }
+
+    .custom-modal .modal-body {
+        font-size: 18px !important;
+        line-height: 1.75;
+        color: #334155;
+    }
+    /* Ép ảnh tin tức chuẩn chỉnh theo tỉ lệ vàng */
+    .news-img {
+        width: 100%; /* Chiều rộng phủ kín 100% card chứa */
+        height: 220px; /* Cố định chiều cao chuẩn cho tất cả các ảnh */
+        object-fit: cover; /* THẦN CHÚ: Tự động cắt gọn ảnh theo khung, không lo bị móp hay méo hình */
+        object-position: center; /* Giữ tâm ảnh luôn ở chính giữa khung hình */
+        border-bottom: 1px solid #e2e8f0;
+    }
+</style>
+
+<div class="container mt-4 custom-content-body">
+    <div class="row">
+        <div class="col-12">
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb" style="background: transparent; padding-left: 0; font-size: 15px; margin-bottom: 1rem;">
+                    <li class="breadcrumb-item"><a asp-page="/Index" class="text-decoration-none" style="color: #64748b; font-weight: 600;">TRANG CHỦ</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: #0d6efd; font-weight: 600;">TIN TỨC & SỰ KIỆN</li>
+                </ol>
+            </nav>
+
+            <h1 class="page-main-title">TIN TỨC & SỰ KIỆN</h1>
+            
+
+            <div class="filter-container">
+                <a href="#" class="filter-btn active">Hoạt động chung</a>
+                <a href="#" class="filter-btn">Công tác Đảng và Đoàn thể</a>
+                <a href="#" class="filter-btn">Tuyển sinh - Đào tạo - CTSV</a>
+                <a href="#" class="filter-btn">Khoa học - Công nghệ - ĐMST</a>
+                <a href="#" class="filter-btn">Hợp tác - Đối ngoại - Truyền thông</a
+            </div>
+
+            <div class="row g-4 mb-5">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card shadow-sm">
+                        <div class="news-img-placeholder"><img src="~/images/T1.jpg" class="news-img" alt="Tin tức 1" /></div>
+                        <div class="news-body">
+                            <h3 class="news-title">
+                                <span class="news-link" data-bs-toggle="modal" data-bs-target="#modalTin1">TRỌN VẸN NIỀM VUI VÀ CẢM XÚC TRONG NGÀY LỄ TRAO BẰNG TỐT NGHIỆP KỸ SƯ NĂM 2026  - PHÂN HIỆU TRƯỜNG ĐHXD MIỀN TRUNG TP. ĐÀ NẴNG</span>
+                            </h3>
+                            <div class="news-date">25/05/2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card shadow-sm">
+                        <div class="news-img-placeholder"><<img src="~/images/T2.jpg" class="news-img" alt="Tin tức 2" /></div>
+                        <div class="news-body">
+                            <h3 class="news-title">
+                                <span class="news-link" data-bs-toggle="modal" data-bs-target="#modalTin2">LỄ BẾ MẠC GIẢI BÓNG CHUYỀN TRUYỀN THỐNG SINH VIÊN PHÂN HIỆU LẦN THỨ 6 - NĂM 2026 - KỶ NIỆM 95 NĂM THÀNH LẬP ĐOÀN TNCS HỒ CHÍ MINH </span>
+                            </h3>
+                            <div class="news-date">23/05/2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card shadow-sm">
+                        <div class="news-img-placeholder"><img src="~/images/T3.jpg" class="news-img" alt="Tin tức 3" /></div>
+                        <div class="news-body">
+                            <h3 class="news-title">
+                                <span class="news-link" data-bs-toggle="modal" data-bs-target="#modalTin3">NGÀY CHỦ NHẬT XANH – LẦN 2 NĂM 2026 </span>
+                            </h3>
+                            <div class="news-date">22/05/2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card shadow-sm">
+                        <div class="news-img-placeholder"><img src="~/images/T4.jpg" class="news-img" alt="Tin tức 4" /></div>
+                        <div class="news-body">
+                            <h3 class="news-title">
+                                <span class="news-link" data-bs-toggle="modal" data-bs-target="#modalTin4">ĐẠI HỘI ĐẠI BIỂU HỘI SINH VIÊN VIỆT NAM TRƯỜNG ĐẠI HỌC XÂY DỰNG MIỀN TRUNG LẦN THỨ IX, NHIỆM KỲ 2025-2028</span>
+                            </h3>
+                            <div class="news-date">20/05/2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card shadow-sm">
+                        <div class="news-img-placeholder"><img src="~/images/T5.jpg" class="news-img" alt="Tin tức 5" /></div>
+                        <div class="news-body">
+                            <h3 class="news-title">
+                                <span class="news-link" data-bs-toggle="modal" data-bs-target="#modalTin5">ĐẠI HỘI ĐẠI BIỂU LIÊN CHI HỘI SINH VIÊN PHÂN HIỆU ĐÀ NẴNG – TRƯỜNG ĐẠI HỌC XÂY DỰNG MIỀN TRUNG</span>
+                            </h3>
+                            <div class="news-date">18/05/2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card shadow-sm">
+                        <div class="news-img-placeholder"><img src="~/images/T6.jpg" class="news-img" alt="Tin tức 6" /></div>
+                        <div class="news-body">
+                            <h3 class="news-title">
+                                <span class="news-link" data-bs-toggle="modal" data-bs-target="#modalTin6">CHƯƠNG TRÌNH KỈ NIỆM 76 NĂM NGÀY TRUYỀN THỐNG HỌC SINH, SINH VIÊN VÀ HỘI SINH VIÊN VIỆT NAM</span>
+                            </h3>
+                            <div class="news-date">15/05/2026</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade custom-modal" id="modalTin1" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">CHI TIẾT TIN TỨC</h5>
+                <button type="button" class="btn-close" data-bs-shadow="none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <h4 class="fw-bold mb-3" style="color: #002147;">MUCE Đà Nẵng - Không gian học thuật và đổi mới sáng tạo thu hút các tài năng trẻ năm 2026</h4>
+                <p class="text-muted small mb-4">Ngày đăng: 25/05/2026 | Chuyên mục: Hoạt động chung</p>
+                <p style="text-align: justify;">Đây là nội dung chi tiết của bài viết thứ nhất. Bạn có thể tự do chỉnh sửa, thêm thắt các thông tin giới thiệu về hoạt động học thuật, các cuộc thi nghiên cứu khoa học hoặc chào đón tân sinh viên tại Phân hiệu Đà Nẵng tại đây một cách dễ dàng.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade custom-modal" id="modalTin2" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">CHI TIẾT TIN TỨC</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <h4 class="fw-bold mb-3" style="color: #002147;">Lễ trao bằng tốt nghiệp Thạc sĩ, Kỹ sư và Kiến trúc sư đợt 1 năm học 2025 - 2026 tại Phân hiệu</h4>
+                <p class="text-muted small mb-4">Ngày đăng: 23/05/2026 | Chuyên mục: Hoạt động chung</p>
+                <p style="text-align: justify;">Nội dung chi tiết bài viết số 2. Mô tả lại không khí trang trọng của buổi lễ tốt nghiệp, số lượng học viên và sinh viên được vinh danh, cùng những lời dặn dò đầy tâm huyết từ Ban Giám đốc Phân hiệu gửi tới các tân Thạc sĩ, Kỹ sư.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade custom-modal" id="modalTin3" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">CHI TIẾT TIN TỨC</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <h4 class="fw-bold mb-3" style="color: #002147;">Mở rộng và ký kết hợp tác chiến lược toàn diện về đào tạo công nghệ với các đối tác doanh nghiệp lớn</h4>
+                <p class="text-muted small mb-4">Ngày đăng: 22/05/2026 | Chuyên mục: Hoạt động chung</p>
+                <p style="text-align: justify;">Nội dung chi tiết bài viết số 3. Thông tin về việc ký kết biên bản ghi nhớ (MOU) giữa nhà trường và các doanh nghiệp công nghệ, tập đoàn xây dựng hàng đầu, mở ra hàng trăm cơ hội thực tập và việc làm trực tiếp cho sinh viên.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade custom-modal" id="modalTin4" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">CHI TIẾT TIN TỨC</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <h4 class="fw-bold mb-3" style="color: #002147;">Khai mạc hội thao sinh viên Phân hiệu chào mừng kỷ niệm các ngày lễ lớn trong năm</h4>
+                <p class="text-muted small mb-4">Ngày đăng: 20/05/2026 | Chuyên mục: Hoạt động chung</p>
+                <p style="text-align: justify;">Nội dung chi tiết bài viết số 4. Ghi nhận các hoạt động thi đấu thể thao sôi nổi của sinh viên các khoa, tạo sân chơi lành mạnh nâng cao thể chất và thắt chặt tinh thần đoàn kết trong toàn Phân hiệu.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade custom-modal" id="modalTin5" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">CHI TIẾT TIN TỨC</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <h4 class="fw-bold mb-3" style="color: #002147;">Đoàn viên thanh niên tích cực ra quân chiến dịch tình nguyện hè xanh tại địa bàn thành phố Đà Nẵng</h4>
+                <p class="text-muted small mb-4">Ngày đăng: 18/05/2026 | Chuyên mục: Hoạt động chung</p>
+                <p style="text-align: justify;">Nội dung chi tiết bài viết số 5. Phản ánh tinh thần xung kích, tình nguyện vì cộng đồng của tuổi trẻ MUCE qua các phần việc ý nghĩa như cải tạo cảnh quan môi trường, giúp đỡ gia đình chính sách.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade custom-modal" id="modalTin6" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">CHI TIẾT TIN TỨC</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <h4 class="fw-bold mb-3" style="color: #002147;">Hội nghị Khoa học cán bộ trẻ và học viên cao học năm 2026: Đẩy mạnh các nghiên cứu mang tính ứng dụng cao</h4>
+                <p class="text-muted small mb-4">Ngày đăng: 15/05/2026 | Chuyên mục: Hoạt động chung</p>
+                <p style="text-align: justify;">Nội dung chi tiết bài viết số 6. Tổng hợp các báo cáo khoa học chất lượng cao, mang tính đột phá thực tiễn thuộc ngành xây dựng, kiến trúc đã được hội đồng chuyên môn đánh giá xuất sắc trong kỳ hội nghị vừa qua.</p>
+            </div>
+        </div>
+    </div>
+</div>

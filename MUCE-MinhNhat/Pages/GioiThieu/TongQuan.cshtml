@@ -1,0 +1,209 @@
+﻿@page
+@{
+    ViewData["Title"] = "Giới thiệu Phân hiệu tại Đà Nẵng";
+}
+
+<style>
+    /* Tổng quan văn bản */
+    .custom-content-body {
+        color: #334155; /* Màu chữ xám tối cao cấp, dịu mắt */
+    }
+
+    /* Tiêu đề chính 28px - To rõ, uy nghiêm, đồng bộ hệ thống */
+    .page-main-title {
+        color: #002147;
+        font-weight: 700;
+        font-size: 28px;
+        margin-top: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .page-divider {
+        height: 3px;
+        width: 60px;
+        background-color: #0d6efd;
+        margin-bottom: 2.5rem;
+    }
+
+    /* Tiêu đề phụ các mục lớn 22px */
+    .page-sub-title {
+        color: #002147;
+        font-weight: 700;
+        font-size: 22px;
+        margin-top: 3rem;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f1f5f9;
+    }
+
+    /* ĐỒNG NHẤT TOÀN BỘ CHỮ NỘI DUNG LÊN 18PX - TO, RÕ, ĐẸP */
+    .custom-content-body p,
+    .custom-content-body table,
+    .custom-content-body .alert-body {
+        font-size: 18px !important;
+        line-height: 1.75 !important;
+    }
+
+    /* THIẾT KẾ BẢNG THEO TONE LOGO TRƯỜNG (NAVY BLUE) - ĐỒNG BỘ */
+    .custom-content-body .table-brand {
+        border-collapse: collapse;
+        width: 100%;
+        border: 1px solid #e2e8f0;
+    }
+
+        /* Tiêu đề bảng mang màu sắc logo trường */
+        .custom-content-body .table-brand th {
+            font-weight: 600;
+            color: #ffffff;
+            background-color: #002147; /* Màu Xanh Navy của Logo */
+            border: 1px solid #002147;
+            padding: 14px 16px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Ô dữ liệu phẳng, tinh tế */
+        .custom-content-body .table-brand td {
+            padding: 14px 16px;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+        }
+
+        /* Hiệu ứng di chuột đổi màu dòng nhẹ nhàng */
+        .custom-content-body .table-brand tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+    /* Hộp thông tin dự án nâng cấp phẳng tinh giản */
+    .project-box {
+        background-color: #f8fafc;
+        border-left: 4px solid #0d6efd;
+        padding: 1.5rem;
+        border-radius: 0 6px 6px 0;
+    }
+</style>
+
+<div class="container mt-4 custom-content-body">
+    <div class="row">
+        <div class="col-12">
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb" style="background: transparent; padding-left: 0; font-size: 15px; margin-bottom: 1rem;">
+                    <li class="breadcrumb-item"><a asp-page="/Index" class="text-decoration-none" style="color: #64748b; font-weight: 600;">TRANG CHỦ</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: #0d6efd; font-weight: 600;">GIỚI THIỆU VỀ PHÂN HIỆU TẠI ĐÀ NẴNG</li>
+                </ol>
+            </nav>
+
+            <h1 class="page-main-title">GIỚI THIỆU VỀ PHÂN HIỆU TẠI ĐÀ NẴNG</h1>
+            
+
+            <div class="intro-text mb-4">
+                <p style="text-align: justify; margin-bottom: 1.5rem;">Phân hiệu Trường Đại học Xây dựng Miền Trung tại thành phố Đà Nẵng là đơn vị thuộc Trường Đại học Xây dựng Miền Trung (MUCE) - là cơ sở giáo dục đại học công lập trực thuộc Bộ Xây dựng, được thành lập theo <strong style="color: #002147;">"Quyết định số 2410/QĐ – BGDĐT ngày 18 tháng 07 năm 2017"</strong> của Bộ trưởng Bộ Giáo dục và Đào tạo.</p>
+
+                <p style="text-align: justify; margin-bottom: 0;">Phân hiệu đào tạo theo <strong class="text-primary">"định hướng ứng dụng"</strong>, với nhiệm vụ đào tạo và bồi dưỡng cán bộ khoa học kỹ thuật trình độ đại học, nghiên cứu khoa học và chuyển giao công nghệ trong lĩnh vực xây dựng, kiến trúc và các lĩnh vực kinh tế khác.</p>
+            </div>
+
+            <h2 class="page-sub-title">CÁC NGÀNH ĐÀO TẠO</h2>
+            <p class="fw-bold text-secondary mb-3">Hiện nay, Phân hiệu đang quản lý và đào tạo 10 ngành học gồm:</p>
+
+            <div class="table-responsive mb-4 shadow-sm" style="border-radius: 6px; overflow: hidden;">
+                <table class="table table-brand align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col" style="width: 12%;" class="text-center">STT</th>
+                            <th scope="col">Tên ngành đào tạo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="text-center fw-medium text-muted">01</td><td>Kỹ thuật xây dựng</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">02</td><td>Kỹ thuật CT giao thông</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">03</td><td>Quản lý xây dựng</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">04</td><td>Kiến trúc</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">05</td><td>Kỹ thuật cấp thoát nước</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">06</td><td>Logistic & Quản lý chuỗi cung ứng</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">07</td><td>Công nghệ thông tin</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">08</td><td>Công nghệ kỹ thuật ô tô</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">09</td><td>Thương mại điện tử</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">10</td><td>Quản trị kinh doanh</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="page-sub-title">ĐỘI NGŨ GIẢNG VIÊN & VIÊN CHỨC</h2>
+            <div class="table-responsive mb-4 shadow-sm" style="border-radius: 6px; overflow: hidden;">
+                <table class="table table-brand text-center align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="text-start">Phân loại nhân sự</th>
+                            <th scope="col" style="width: 20%;">Phó Giáo sư</th>
+                            <th scope="col" style="width: 20%;">Tiến sĩ</th>
+                            <th scope="col" style="width: 20%;">Thạc sĩ</th>
+                            <th scope="col" style="width: 20%;">Tổng số</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-start fw-bold text-secondary">Nhân sự cơ hữu tại Phân hiệu</td>
+                            <td>—</td>
+                            <td class="fw-bold text-navy">03</td>
+                            <td class="fw-bold text-navy">16</td>
+                            <td class="fw-bold text-navy bg-light">34</td>
+                        </tr>
+                        <tr>
+                            <td class="text-start fw-bold text-secondary">Giảng viên Nhà trường hỗ trợ</td>
+                            <td class="fw-bold text-primary">03</td>
+                            <td class="fw-bold text-primary">33</td>
+                            <td class="fw-bold text-primary">106</td>
+                            <td class="text-muted">—</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="page-sub-title">CƠ SỞ VẬT CHẤT & HẠ TẦNG</h2>
+            <div class="table-responsive mb-4 shadow-sm" style="border-radius: 6px; overflow: hidden;">
+                <table class="table table-brand align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col" style="width: 12%;" class="text-center">STT</th>
+                            <th scope="col">Hạng mục cơ sở vật chất</th>
+                            <th scope="col" style="width: 35%;" class="text-center">Thông số / Quy mô</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-center fw-medium text-muted">01</td>
+                            <td>Tổng diện tích đất</td>
+                            <td class="text-center fw-bold text-success">49.297 m2</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-medium text-muted">02</td>
+                            <td>Tổng diện tích sàn xây dựng</td>
+                            <td class="text-center fw-bold text-success">16.765 m2</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-medium text-muted">03</td>
+                            <td>Tổng số phòng học lý thuyết</td>
+                            <td class="text-center fw-bold text-success">32 phòng</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-medium text-muted">04</td>
+                            <td>Ký túc xá</td>
+                            <td class="text-center fw-bold text-success">360 chỗ</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="project-box mb-5">
+                <div class="alert-body">
+                    <h5 class="fw-bold text-navy" style="font-size: 20px; margin-bottom: 0.6rem;">DỰ ÁN NÂNG CẤP (2024-2026)</h5>
+                    <p class="mb-0 text-secondary" style="text-align: justify;">Xây dựng Nhà thi đấu đa năng (1520m2), Khu xưởng thí nghiệm (960m2) và cải tạo toàn bộ khuôn viên, thư viện theo Quyết định số 448/QĐ-BXD.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

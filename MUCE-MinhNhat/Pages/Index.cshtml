@@ -1,0 +1,603 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+<style>
+    /* PALETTE & VARIABLES
+                    --navy-dark  : #001428 (footer, header đậm)
+                    --navy       : #002147 (màu trường chính)
+                    --navy-mid   : #003370 (hover, accent phụ)
+                    --navy-light : #1a5299 (badge, tag)
+                    --sky        : #4a90d9 (accent nổi bật — xanh dương sáng)
+                    --gold       : #e8b84b (số liệu stats)
+                    --gray-bg    : #f0f3f8 (nền xanh lạnh nhẹ)
+                    --gray-border: #ccd6e8
+                */
+
+    .hp {
+        background: #f0f3f8;
+        color: #1a2a40;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* GLOBAL ANIMATIONS & TRANSITIONS */
+    .news-ttl, .nl-item h4, .ann-text, .btn-sky, .btn-ghost, .prog-card, .prog-btn {
+        transition: all 0.25s ease-in-out;
+    }
+
+    /* HERO - CẤU TRÚC BANNER THUẦN ẢNH TRÀN VIỀN */
+    .hero {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1357 / 516; /* Đúng tỉ lệ ảnh gốc ts1.png (1357x516) -> không bao giờ cắt/dư viền ở bất kỳ màn hình nào */
+        overflow: hidden;
+        background: #001428;
+    }
+
+    .hero-bg-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Vì khung đã đúng tỉ lệ ảnh nên cover không còn cắt mất nội dung */
+        object-position: center;
+    }
+
+    .hero-dots {
+        position: absolute;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 6px;
+        z-index: 3;
+    }
+
+        .hero-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+        }
+
+            .hero-dots span.on {
+                background: #4a90d9;
+                width: 22px;
+                border-radius: 4px;
+            }
+
+    /* STATS */
+    .stats {
+        background: #002147;
+        border-bottom: 4px solid #4a90d9;
+    }
+
+    .stat {
+        padding: 24px 12px;
+        text-align: center;
+        border-right: 1px solid rgba(255,255,255,0.08);
+    }
+
+        .stat:last-child {
+            border-right: none;
+        }
+
+    .stat-n {
+        font-size: 36px;
+        font-weight: 800;
+        color: #e8b84b;
+        line-height: 1;
+    }
+
+    .stat-l {
+        font-size: 13px;
+        color: rgba(255,255,255,0.6);
+        margin-top: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+    }
+
+    /* SECTION HEADER */
+    .sec-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #002147;
+    }
+
+    .sec-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #002147;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .sec-title::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 20px;
+            background: #4a90d9;
+            border-radius: 2px;
+        }
+
+    .sec-more {
+        font-size: 15px;
+        color: #4a90d9;
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .sec-more:hover {
+            color: #002147;
+            text-decoration: underline;
+        }
+
+    /* NEWS GRID */
+    .img-box {
+        width: 100%;
+        background: linear-gradient(135deg, #c4d4e8, #e0ebf7);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #7a9cc0;
+        margin-bottom: 12px;
+        overflow: hidden;
+        position: relative;
+    }
+
+        .img-box.tall {
+            height: 280px;
+        }
+
+        .img-box.mid {
+            height: 180px;
+        }
+
+    .news-cat {
+        display: inline-block;
+        background: #1a5299;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+    }
+
+    .news-ttl {
+        font-size: 18px !important;
+        font-weight: 700;
+        color: #1a2a40;
+        line-height: 1.6 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        cursor: pointer;
+    }
+
+        .news-ttl:hover {
+            color: #4a90d9;
+        }
+
+    .news-big .news-ttl {
+        font-size: 22px !important;
+        -webkit-line-clamp: 2;
+    }
+
+    .news-dt {
+        font-size: 13px;
+        color: #6a82a0;
+        margin-top: 8px;
+    }
+
+    /* NEWS LIST (THÔNG BÁO) */
+    .news-list {
+        background: #fff;
+        padding: 8px 20px;
+        border-radius: 6px;
+        border: 1px solid #ccd6e8;
+    }
+
+    .nl-item {
+        padding: 18px 0;
+        border-bottom: 1px solid #e8eef6;
+    }
+
+        .nl-item:last-child {
+            border-bottom: none;
+        }
+
+    .nl-thumb {
+        width: 100px;
+        height: 75px;
+        background: linear-gradient(135deg, #e0ebf7, #ccd6e8);
+        border-radius: 4px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #7a9cc0;
+        overflow: hidden;
+    }
+
+    .nl-item h4 {
+        font-size: 18px !important;
+        font-weight: 600;
+        color: #1a2a40;
+        line-height: 1.6 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        cursor: pointer;
+    }
+
+        .nl-item h4:hover {
+            color: #4a90d9;
+        }
+
+    .nl-dt {
+        font-size: 13px;
+        color: #6a82a0;
+        margin-top: 6px;
+    }
+
+    /* SIDEBAR */
+    .sb-card {
+        background: #fff;
+        border: 1px solid #ccd6e8;
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,33,71,0.04);
+    }
+
+    .sb-head {
+        background: #002147;
+        color: #fff;
+        padding: 14px 18px;
+        font-size: 15px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border-left: 4px solid #4a90d9;
+    }
+
+    .sb-body {
+        padding: 6px 0;
+    }
+
+    .ann-item {
+        padding: 16px 18px;
+        border-bottom: 1px solid #e8eef6;
+    }
+
+        .ann-item:last-child {
+            border-bottom: none;
+        }
+
+    .ann-date {
+        font-size: 13px;
+        font-weight: 700;
+        color: #4a90d9;
+        margin-bottom: 6px;
+    }
+
+    .ann-text {
+        font-size: 16px !important;
+        color: #1a2a40;
+        line-height: 1.6 !important;
+        cursor: pointer;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+        .ann-text:hover {
+            color: #4a90d9;
+        }
+
+    /* PROGRAMS */
+    .prog-section {
+        background: #e6ecf5;
+        border-top: 1px solid #ccd6e8;
+        padding: 40px 0;
+    }
+
+    .prog-card {
+        background: #fff;
+        border: 1px solid #ccd6e8;
+        border-radius: 6px;
+        overflow: hidden;
+        text-align: center;
+        padding-bottom: 24px;
+        box-shadow: 0 2px 6px rgba(0,33,71,0.03);
+        height: 100%;
+    }
+
+        .prog-card:hover {
+            box-shadow: 0 8px 24px rgba(0,33,71,0.15);
+            transform: translateY(-4px);
+        }
+
+    .prog-img {
+        width: 100%;
+        height: 140px;
+        background: #ccd6e8;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .prog-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+    .prog-card:hover .prog-img img {
+        transform: scale(1.08);
+    }
+
+    .prog-card h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #002147;
+        margin: 18px 14px 8px;
+        line-height: 1.4;
+    }
+
+    .prog-card p {
+        font-size: 18px !important;
+        color: #5a7090;
+        margin: 0 14px 20px;
+        line-height: 1.6 !important;
+        height: 58px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .prog-btn {
+        display: inline-block;
+        font-size: 15px;
+        color: #4a90d9;
+        font-weight: 700;
+        border: 1.5px solid #4a90d9;
+        padding: 8px 24px;
+        border-radius: 4px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+        .prog-btn:hover {
+            background: #4a90d9;
+            color: #fff;
+        }
+
+    /* RESPONSIVE HERO - không cần chỉnh height nữa vì aspect-ratio đã tự co giãn đúng tỉ lệ ảnh ở mọi kích thước màn hình */
+    @@media (max-width: 767.98px) {
+        .hero-dots {
+            bottom: 12px;
+        }
+    }
+
+    @@media (max-width: 575.98px) {
+        /* < sm : điện thoại - chỉ thu nhỏ chấm chỉ báo cho cân đối, không đụng đến height */
+        .hero-dots span {
+            width: 6px;
+            height: 6px;
+        }
+
+            .hero-dots span.on {
+                width: 16px;
+            }
+    }
+</style>
+
+<div class="hp">
+
+    <div class="hero">
+        <img src="~/images/ts1.png" alt="Phân hiệu MUCE Đà Nẵng" class="hero-bg-image" />
+        <div class="hero-dots">
+            <span class="on"></span><span></span><span></span>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="container">
+            <div class="row g-0">
+                <div class="col-6 col-md-3 stat">
+                    <div class="stat-n">10</div>
+                    <div class="stat-l">Ngành đào tạo</div>
+                </div>
+                <div class="col-6 col-md-3 stat">
+                    <div class="stat-n">145+</div>
+                    <div class="stat-l">Giảng viên PGS, TS</div>
+                </div>
+                <div class="col-6 col-md-3 stat">
+                    <div class="stat-n">5 ha</div>
+                    <div class="stat-l">Khuôn viên</div>
+                </div>
+                <div class="col-6 col-md-3 stat">
+                    <div class="stat-n">1.7M+</div>
+                    <div class="stat-l">Tài liệu số hóa</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-5">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="sec-head">
+                    <div class="sec-title">Tin tức &amp; Sự kiện</div>
+                    <a class="sec-more">Xem tất cả »</a>
+                </div>
+                <div class="row g-4 mb-5">
+                    <div class="col-12">
+                        <div class="img-box tall">
+                            <img src="~/images/T1.jpg" alt="Lễ tốt nghiệp 2026" style="width:100%; height:100%; object-fit:cover;" />
+                        </div>
+                        <span class="news-cat">Hoạt động chung</span>
+                        <div class="news-ttl">TRỌN VẸN NIỀM VUI VÀ CẢM XÚC TRONG NGÀY LỄ TRAO BẰNG TỐT NGHIỆP KỸ SƯ NĂM 2026 — PHÂN HIỆU TRƯỜNG ĐHXD MIỀN TRUNG TP. ĐÀ NẴNG</div>
+                        <div class="news-dt">25/05/2026</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="img-box mid">
+                            <img src="~/images/T2.jpg" alt="Giải bóng chuyền" style="width:100%; height:100%; object-fit:cover;" />
+                        </div>
+                        <span class="news-cat">Đoàn thể</span>
+                        <div class="news-ttl">LỄ BẾ MẠC GIẢI BÓNG CHUYỀN TRUYỀN THỐNG SINH VIÊN PHÂN HIỆU LẦN THỨ 6 NĂM 2026</div>
+                        <div class="news-dt">23/05/2026</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="img-box mid">
+                            <img src="~/images/T3.jpg" alt="" style="width:100%; height:100%; object-fit:cover;" />
+                        </div>
+                        <span class="news-cat">Tình nguyện</span>
+                        <div class="news-ttl">NGÀY CHỦ NHẬT XANH LẦN 2 NĂM 2026 — ĐOÀN VIÊN THANH NIÊN MUCE ĐÀ NẴNG</div>
+                        <div class="news-dt">22/05/2026</div>
+                    </div>
+                </div>
+
+                <div class="sec-head">
+                    <div class="sec-title">Thông báo — Đào tạo</div>
+                    <a class="sec-more">Xem tất cả »</a>
+                </div>
+                <div class="news-list">
+                    <div class="nl-item row g-3 align-items-start">
+                        <div class="col-auto">
+                            <div class="nl-thumb">
+                                <img src="~/images/Logo-DH-Mien-Trung-MUCE.webp" alt="Thông báo" style="width:100%; height:100%; object-fit:cover;" />
+                            </div>
+                        </div>
+                        <div class="col">
+                            <h4>Kế hoạch đăng ký học phần học kỳ 1 năm học 2026–2027 cho sinh viên các khóa</h4>
+                            <div class="nl-dt">20/05/2026</div>
+                        </div>
+                    </div>
+                    <div class="nl-item row g-3 align-items-start">
+                        <div class="col-auto">
+                            <div class="nl-thumb">
+                                <img src="~/images/Logo-DH-Mien-Trung-MUCE.webp" alt="Thông báo" style="width:100%; height:100%; object-fit:cover;" />
+                            </div>
+                        </div>
+                        <div class="col">
+                            <h4>Thông báo về việc xét và cấp học bổng khuyến khích học tập học kỳ 2 năm 2025–2026</h4>
+                            <div class="nl-dt">18/05/2026</div>
+                        </div>
+                    </div>
+                    <div class="nl-item row g-3 align-items-start">
+                        <div class="col-auto">
+                            <div class="nl-thumb">
+                                <img src="~/images/Logo-DH-Mien-Trung-MUCE.webp" alt="Thông báo" style="width:100%; height:100%; object-fit:cover;" />
+                            </div>
+                        </div>
+                        <div class="col">
+                            <h4>Lịch thi kết thúc học phần học kỳ 2 năm học 2025–2026 (đợt chính thức)</h4>
+                            <div class="nl-dt">15/05/2026</div>
+                        </div>
+                    </div>
+                    <div class="nl-item row g-3 align-items-start">
+                        <div class="col-auto">
+                            <div class="nl-thumb">
+                                <img src="~/images/Logo-DH-Mien-Trung-MUCE.webp" alt="Thông báo" style="width:100%; height:100%; object-fit:cover;" />
+                            </div>
+                        </div>
+                        <div class="col">
+                            <h4>Thông báo nộp học phí học kỳ 2 năm học 2025–2026 — đợt bổ sung</h4>
+                            <div class="nl-dt">12/05/2026</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="sb-card">
+                    <div class="sb-head">📢 Thông báo mới nhất</div>
+                    <div class="sb-body">
+                        <div class="ann-item"><div class="ann-date">25/05/2026</div><div class="ann-text">Đại hội Đại biểu Hội Sinh viên Việt Nam Trường ĐHXD Miền Trung lần thứ IX, nhiệm kỳ 2025–2028</div></div>
+                        <div class="ann-item"><div class="ann-date">23/05/2026</div><div class="ann-text">Đại hội Đại biểu Liên chi Hội Sinh viên Phân hiệu Đà Nẵng năm học 2025–2026</div></div>
+                        <div class="ann-item"><div class="ann-date">20/05/2026</div><div class="ann-text">Chương trình kỷ niệm 76 năm Ngày Truyền thống Học sinh, Sinh viên và Hội Sinh viên Việt Nam</div></div>
+                        <div class="ann-item"><div class="ann-date">18/05/2026</div><div class="ann-text">Thông báo tuyển sinh chương trình đào tạo Thạc sĩ đợt 2 năm 2026</div></div>
+                        <div class="ann-item"><div class="ann-date">15/05/2026</div><div class="ann-text">Lịch thi kết thúc học phần học kỳ 2 năm học 2025–2026 đợt chính thức</div></div>
+                        <div class="ann-item"><div class="ann-date">12/05/2026</div><div class="ann-text">Thông báo nộp học phí học kỳ 2 năm học 2025–2026 đợt bổ sung</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="prog-section">
+        <div class="container">
+            <div class="sec-head">
+                <div class="sec-title">Chương trình Đào tạo</div>
+                <a class="sec-more">Xem tất cả »</a>
+            </div>
+            <div class="row g-4 mt-1">
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="prog-card">
+                        <div class="prog-img">
+                            <img src="~/images/dh.jpg" alt="Đại học chính quy" />
+                        </div>
+                        <h3>Đại học Chính quy</h3>
+                        <p>10 ngành kỹ thuật, kiến trúc và kinh tế</p>
+                        <a class="prog-btn">Xem chi tiết</a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="prog-card">
+                        <div class="prog-img">
+                            <img src="~/images/sdh.jpg" alt="Sau đại học" />
+                        </div>
+                        <h3>Sau Đại học (Thạc sĩ)</h3>
+                        <p>Chuyên sâu nghiên cứu và quản lý</p>
+                        <a class="prog-btn">Xem chi tiết</a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="prog-card">
+                        <div class="prog-img">
+                            <img src="~/images/lt.jpg" alt="Đào tạo liên thông" />
+                        </div>
+                        <h3>Đào tạo Liên thông</h3>
+                        <p>Dành cho người đã tốt nghiệp CĐ, TC</p>
+                        <a class="prog-btn">Xem chi tiết</a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="prog-card">
+                        <div class="prog-img">
+                            <img src="~/images/cd.jpg" alt="Cao đẳng chính quy" />
+                        </div>
+                        <h3>Hệ Cao đẳng Chính quy</h3>
+                        <p>Định hướng nghề nghiệp thực tế</p>
+                        <a class="prog-btn">Xem chi tiết</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+

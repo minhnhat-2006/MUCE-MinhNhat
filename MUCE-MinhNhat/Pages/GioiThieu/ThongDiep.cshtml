@@ -1,0 +1,87 @@
+﻿@page
+@{
+    ViewData["Title"] = "THÔNG ĐIỆP TỪ GIÁM ĐỘC PHÂN HIỆU";
+}
+
+<style>
+    /* Định dạng màu sắc và kiểu chữ chủ đạo */
+    .text-navy {
+        color: #002147;
+    }
+
+    /* Cố định tiêu đề chính 28px - Đồng bộ hệ thống */
+    .page-main-title {
+        color: #002147;
+        font-weight: 700;
+        font-size: 28px;
+        margin-top: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .page-divider {
+        height: 4px;
+        width: 80px;
+        background-color: #0d6efd;
+        margin-bottom: 2.5rem;
+    }
+
+    /* ĐỒNG NHẤT TOÀN BỘ CHỮ NỘI DUNG LÊN 18PX - TO, RÕ, ĐẸP */
+    .custom-content-body p,
+    .custom-content-body blockquote p {
+        font-size: 18px !important;
+        line-height: 1.7 !important;
+        color: #2b2b2b;
+    }
+
+    .custom-content-body blockquote {
+        border-left: 5px solid #0d6efd;
+        background-color: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: 8px;
+    }
+</style>
+
+<div class="container mt-4 custom-content-body">
+    <div class="row">
+        <div class="col-12">
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb" style="background: transparent; padding-left: 0; font-size: 16px;">
+                    <li class="breadcrumb-item"><a asp-page="/Index" class="text-decoration-none" style="color: #002147; font-weight: 700;">TRANG CHỦ</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: #0d6efd; font-weight: 700;">THÔNG ĐIỆP CỦA GIÁM ĐỐC PHÂN HIỆU</li>
+                </ol>
+            </nav>
+
+            <h1 class="page-main-title">THÔNG ĐIỆP CỦA GIÁM ĐỐC PHÂN HIỆU</h1>
+           
+
+            <div class="message-content">
+                <div class="mb-4 text-center">
+                    <img src="~/images/T1.jpg" alt="Chân dung Hiệu trưởng" class="img-fluid rounded shadow mb-4" style="max-height: 550px; width: 100%; object-fit: cover;">
+                    <p class="fw-bold text-start text-navy" style="font-size: 19px !important;">Kính thưa quý vị đại biểu, quý thầy cô, các em sinh viên thân mến,</p>
+                </div>
+
+                <p style="text-align: justify; margin-bottom: 1.5rem;">Tôi vô cùng tự hào khi được đứng trước quý vị hôm nay, trong hành trình gần nửa thế kỷ hình thành và phát triển của Trường Đại học Xây dựng Miền Trung. Từ những ngày đầu còn là một cơ sở đào tạo nhỏ bé, đến nay chúng ta đã trở thành một địa chỉ uy tín trong lĩnh vực xây dựng, kiến trúc và kỹ thuật, góp phần quan trọng vào sự phát triển hạ tầng và đô thị của khu vực miền Trung – Tây Nguyên và cả nước.</p>
+
+                <p style="text-align: justify; margin-bottom: 1.5rem;">Sứ mệnh của chúng ta là đào tạo nguồn nhân lực chất lượng cao, có tri thức vững vàng, kỹ năng thực hành thành thạo và đạo đức nghề nghiệp trong sáng. Tôi tin rằng mỗi sinh viên MUCE sẽ mang trong mình khát vọng dựng xây quê hương, trở thành những kỹ sư, kiến trúc sư, nhà quản lý có tâm – có tầm.</p>
+
+                <blockquote class="my-4 shadow-sm">
+                    <p class="mb-0 fst-italic" style="color: #444;">Tầm nhìn của nhà trường là trở thành cơ sở giáo dục đại học hàng đầu trong lĩnh vực xây dựng, từng bước hội nhập quốc tế, đưa thương hiệu MUCE vươn xa. Để đạt được điều đó, chúng ta kiên định với những giá trị cốt lõi: <strong class="text-primary">Chất lượng – Hiệu quả – Sáng tạo – Hội nhập</strong>.</p>
+                </blockquote>
+
+                <p style="text-align: justify; margin-bottom: 1.5rem;">Tôi mong muốn đội ngũ giảng viên và cán bộ của trường sẽ tiếp tục giữ vững tinh thần trách nhiệm, đổi mới phương pháp giảng dạy, tăng cường nghiên cứu khoa học và mở rộng hợp tác quốc tế. Chính sự tận tâm và sáng tạo của quý thầy cô sẽ là nền tảng để MUCE phát triển mạnh mẽ.</p>
+
+                <p style="text-align: justify; margin-bottom: 1.5rem;">Các em sinh viên thân mến, tôi muốn gửi gắm đến các em một niềm tin: hãy nuôi dưỡng khát vọng, rèn luyện bản lĩnh, phát huy trí tuệ và tinh thần sáng tạo. Tương lai của đất nước sẽ được dựng xây từ chính đôi tay và khối óc của các em.</p>
+
+                <div class="message-signature mt-5 text-end border-top pt-3">
+                    <p class="mb-0">Trân trọng,</p>
+                    <div style="height: 60px;"></div>
+                    <p class="fw-bold mb-0 text-navy" style="font-size: 19px !important;">PGS.TS. Huỳnh Ngọc Hào</p>
+                    <p class="fst-italic text-muted small">(GIÁM ĐỐC PHÂN HIỆU)</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,1689 @@
+﻿=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\DaoTao\TongQuan.cshtml ===
+@page
+@{
+    ViewData["Title"] = "Tổng quan Chương trình Đào tạo";
+}
+
+<style>
+    /* Tổng quan văn bản */
+    .custom-content-body {
+        color: #334155; /* Màu chữ xám tối cao cấp, dịu mắt */
+    }
+
+    /* Tiêu đề chính 28px - To rõ, uy nghiêm, đồng bộ hệ thống */
+    .page-main-title {
+        color: #002147;
+        font-weight: 700;
+        font-size: 28px;
+        margin-top: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+
+    /* Tiêu đề của từng khối chương trình 24px - Màu Navy Logo */
+    .program-title {
+        color: #002147;
+        font-weight: 700;
+        font-size: 24px;
+        margin-bottom: 1.25rem;
+        text-transform: uppercase;
+    }
+
+    /* ĐỒNG NHẤT TOÀN BỘ CHỮ NỘI DUNG LÊN 18PX - TO, RÕ, ĐẸP */
+    .custom-content-body p,
+    .custom-content-body ul li {
+        font-size: 18px !important;
+        line-height: 1.75 !important;
+        color: #475569; /* Màu chữ xám tối cao cấp */
+    }
+
+    /* Định dạng khối Row để tạo khoảng cách đều đặn và căn giữa theo chiều dọc */
+    .zigzag-row {
+        margin-bottom: 6rem;
+        align-items: center; /* Căn giữa ảnh và chữ theo chiều dọc cực kỳ đối xứng */
+    }
+
+    /* Cải tiến khung chứa ảnh: Gọn gàng hơn, tối ưu kích thước */
+    .image-placeholder {
+        background-color: #f8fafc; /* Nền xám xanh nhạt thanh lịch */
+        border: 1px solid #e2e8f0;
+        border-radius: 8px; /* Bo góc mượt mà */
+        overflow: hidden; /* Cắt ảnh thừa nếu có */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5px; /* Tạo khoảng đệm mỏng cho ảnh */
+    }
+
+    /* Ảnh thật được tối ưu hóa: Khống chế kích thước để không bị quá to */
+    .program-img {
+        width: 100%;
+        max-height: 300px; /* KHỐNG CHẾ CHIỀU CAO TỐI ĐA ĐỂ KHÔNG QUÁ TO */
+        object-fit: cover; /* Đảm bảo ảnh không bị méo */
+        border-radius: 6px;
+    }
+
+    /* Khối nút xem chi tiết kiểu mới - Màu Navy Logo, bo góc mượt */
+    .mt-4-brand {
+        margin-top: 2rem !important;
+    }
+
+    .btn-brand-solid {
+        background-color: #002147; /* Màu Xanh Navy chuẩn Logo */
+        color: #ffffff;
+        font-weight: 600;
+        padding: 10px 24px;
+        font-size: 16px;
+        border: 1px solid #002147;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .btn-brand-solid:hover {
+            background-color: #ffffff;
+            color: #002147;
+        }
+</style>
+
+<div class="container mt-4 custom-content-body">
+    <div class="row">
+        <div class="col-12">
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb" style="background: transparent; padding-left: 0; font-size: 16px; margin-bottom: 1rem;">
+                    <li class="breadcrumb-item"><a asp-page="/Index" class="text-decoration-none" style="color: #64748b; font-weight: 600;">TRANG CHỦ</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: #0d6efd; font-weight: 600;">CHƯƠNG TRÌNH ĐÀO TẠO</li>
+                </ol>
+            </nav>
+
+            <h1 class="page-main-title">CHƯƠNG TRÌNH ĐÀO TẠO</h1>
+            
+
+            <div class="row zigzag-row">
+                <div class="col-lg-5 mb-4 mb-lg-0 text-center">
+                    <div class="image-placeholder shadow-sm">
+                        <img src="~/images/dh.jpg" class="program-img" alt="Hệ Đại học MUCE" />
+                    </div>
+                </div>
+                <div class="col-lg-7 ps-lg-5">
+                    <h2 class="program-title">ĐẠI HỌC CHÍNH QUY</h2>
+                    <p style="text-align: justify; margin-bottom: 1.5rem;">
+                        Đào tạo nguồn nhân lực chất lượng cao theo định hướng ứng dụng trong các lĩnh vực cốt lõi như Kỹ thuật Xây dựng, Kiến trúc, Công nghệ thông tin, và Quản trị kinh doanh. Chương trình chú trọng thực hành, phát triển tư duy sáng tạo và khả năng thích ứng tốt với thị trường lao động hiện đại.
+                    </p>
+                    <div class="mt-4-brand">
+                        <a asp-page="/DaoTao/DaiHocChinhQuy" class="btn btn-brand-solid">Xem chi tiết ngành nghề</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row zigzag-row flex-column-reverse flex-lg-row">
+                <div class="col-lg-7 pe-lg-5">
+                    <h2 class="program-title">SAU ĐẠI HỌC (THẠC SĨ)</h2>
+                    <p style="text-align: justify; margin-bottom: 1.5rem;">
+                        Chương trình đào tạo trình độ Thạc sĩ giúp học viên nâng cao kiến thức chuyên môn sâu, phát triển năng lực nghiên cứu độc lập và giải quyết các bài toán kỹ thuật phức tạp trong thực tế quản lý, xây dựng công trình. Đối tượng phù hợp là các kỹ sư, kiến trúc sư và nhà quản lý muốn thăng tiến sự nghiệp.
+                    </p>
+                    <div class="mt-4-brand">
+                        <a asp-page="/DaoTao/CaoHoc" class="btn btn-brand-solid">Thông tin học bổng & điều kiện</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 mb-4 mb-lg-0 text-center">
+                    <div class="image-placeholder shadow-sm">
+                        <img src="~/images/sdh.jpg" class="program-img" alt="Hệ Sau Đại học MUCE" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row zigzag-row">
+                <div class="col-lg-5 mb-4 mb-lg-0 text-center">
+                    <div class="image-placeholder shadow-sm">
+                        <img src="~/images/lt.jpg" class="program-img" alt="Hệ Đào tạo Liên thông MUCE" />
+                    </div>
+                </div>
+                <div class="col-lg-7 ps-lg-5">
+                    <h2 class="program-title">ĐÀO TẠO LIÊN THÔNG</h2>
+                    <p style="text-align: justify; margin-bottom: 1.5rem;">
+                        Tạo điều kiện tối đa cho người học đã tốt nghiệp Cao đẳng, Trung cấp có cơ hội tiếp tục nâng cao trình độ, hoàn thiện văn bằng Cử nhân, Kỹ sư. Lịch học được sắp xếp linh hoạt vào cuối tuần hoặc buổi tối, phù hợp với người vừa học vừa làm mà vẫn đảm bảo chuẩn đầu ra khắt khe.
+                    </p>
+                    <div class="mt-4-brand">
+                        <a asp-page="/DaoTao/VuaLamVuaHoc" class="btn btn-brand-solid">Xem lịch tuyển sinh</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row zigzag-row flex-column-reverse flex-lg-row" style="margin-bottom: 4rem;">
+                <div class="col-lg-7 pe-lg-5">
+                    <h2 class="program-title">HỆ CAO ĐẲNG CHÍNH QUY</h2>
+                    <p style="text-align: justify; margin-bottom: 1.5rem;">
+                        Tập trung tối đa vào kỹ năng nghề nghiệp thực tế, rút ngắn thời gian đào tạo để sinh viên nhanh chóng tham gia vào thị trường lao động. Chương trình liên kết chặt chẽ với các doanh nghiệp xây dựng, công nghệ trên địa bàn thành phố Đà Nẵng, cam kết mang lại cơ hội thực tập và việc làm vững chắc.
+                    </p>
+                    <div class="mt-4-brand">
+                        <a asp-page="/DaoTao/CaoDang" class="btn btn-brand-solid">Các chuyên ngành đào tạo</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 mb-4 mb-lg-0 text-center">
+                    <div class="image-placeholder shadow-sm">
+                        <img src="~/images/cd.jpg" class="program-img" alt="Hệ Cao đẳng MUCE" />
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\DaoTao\TongQuan.cshtml.cs ===
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace MUCE_MinhNhat.Pages.DaoTao
+{
+    public class TongQuanModel : PageModel
+    {
+        public void OnGet()
+        {
+        }
+    }
+}
+
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\GioiThieu\CoCau.cshtml ===
+@page
+@model MUCE_MinhNhat.Pages.GioiThieu.CoCauModel
+@{
+    ViewData["Title"] = "Cơ cấu Tổ chức Bộ máy";
+}
+
+<style>
+    /* Tổng quan văn bản */
+    .custom-content-body {
+        color: #334155; /* Màu chữ xám tối cao cấp, dịu mắt */
+    }
+
+    /* Tiêu đề chính 28px - Đậm, sang trọng */
+    .page-main-title {
+        color: #002147;
+        font-weight: 700;
+        font-size: 28px;
+        margin-top: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+  
+    /* Tiêu đề mục lớn 22px */
+    .page-sub-title {
+        color: #002147;
+        font-weight: 700;
+        font-size: 22px;
+        margin-top: 3rem;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f1f5f9;
+    }
+
+    /* Đồng nhất kích thước chữ nội dung 18px */
+    .custom-content-body p,
+    .custom-content-body table,
+    .custom-content-body dl,
+    .custom-content-body .card-body {
+        font-size: 18px !important;
+        line-height: 1.75 !important;
+    }
+
+    /* Khối Hội đồng: Thiết kế phẳng tinh giản theo tone xám xanh nhẹ */
+    .council-box {
+        background-color: #f8fafc;
+        border-left: 4px solid #002147;
+        padding: 1.5rem;
+        border-radius: 0 6px 6px 0;
+    }
+
+    /* THIẾT KẾ BẢNG THEO TONE LOGO TRƯỜNG (NAVY BLUE) */
+    .custom-content-body .table-brand {
+        border-collapse: collapse;
+        width: 100%;
+        border: 1px solid #e2e8f0;
+    }
+
+        /* Tiêu đề bảng mang màu sắc logo trường */
+        .custom-content-body .table-brand th {
+            font-weight: 600;
+            color: #ffffff;
+            background-color: #002147; /* Màu Xanh Navy chuẩn Logo */
+            border: 1px solid #002147;
+            padding: 14px 16px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Ô dữ liệu phẳng, tinh tế */
+        .custom-content-body .table-brand td {
+            padding: 14px 16px;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+        }
+
+        /* Hiệu ứng di chuột đổi màu dòng nhẹ nhàng */
+        .custom-content-body .table-brand tbody tr:hover {
+            background-color: #f8fafc;
+        }
+</style>
+
+<div class="container mt-4 custom-content-body">
+    <div class="row">
+        <div class="col-12">
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb" style="background: transparent; padding-left: 0; font-size: 15px; margin-bottom: 1rem;">
+                    <li class="breadcrumb-item"><a asp-page="/Index" class="text-decoration-none" style="color: #64748b; font-weight: 600;">TRANG CHỦ</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: #0d6efd; font-weight: 600;">CƠ CẤU TỔ CHỨC BỘ MÁY</li>
+                </ol>
+            </nav>
+
+            <h1 class="page-main-title">CƠ CẤU TỔ CHỨC BỘ MÁY</h1>
+           
+
+            <div class="council-box mb-4">
+                <h2 class="mt-0 mb-2 fw-bold" style="color: #002147; font-size: 20px;">HỘI ĐỒNG PHÂN HIỆU TRƯỜNG</h2>
+                <p class="mb-0 text-secondary" style="text-align: justify;">
+                    Hội đồng Phân hiệu trường bao gồm: cán bộ lãnh đạo, đại diện giảng viên trong Phân hiệu. Ngoài ra, Hội đồng mời đại diện các nhà quản lý, doanh nghiệp, nhà khoa học tham gia.
+                </p>
+            </div>
+
+            <h2 class="page-sub-title">BAN GIÁM ĐỐC</h2>
+            <div class="py-2 mb-4">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3 fw-bold" style="color: #002147;">Giám đốc Phân hiệu</dt>
+                    <dd class="col-sm-9 text-secondary mb-4" style="text-align: justify;">
+                        Thực hiện chế độ thủ trưởng chịu trách nhiệm trước Hiệu trưởng Trường Đại học Xây dựng Miền Trung về toàn bộ hoạt động của Phân hiệu theo pháp luật và quy chế.
+                    </dd>
+
+                    <dt class="col-sm-3 fw-bold" style="color: #002147;">Các Phó Giám đốc</dt>
+                    <dd class="col-sm-9 text-secondary mb-0" style="text-align: justify;">
+                        Giúp việc cho Giám đốc phân hiệu thực hiện theo chức trách, nhiệm vụ của các lĩnh vực phụ trách được phân công.
+                    </dd>
+                </dl>
+            </div>
+
+            <h2 class="page-sub-title">CÁC PHÒNG CHỨC NĂNG</h2>
+            <div class="table-responsive mb-4 shadow-sm" style="border-radius: 6px; overflow: hidden;">
+                <table class="table table-brand align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col" style="width: 12%;" class="text-center">STT</th>
+                            <th scope="col">Tên phòng chức năng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="text-center fw-medium text-muted">01</td><td class="fw-medium">Phòng Quản lý đào tạo - CT HSSV</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">02</td><td class="fw-medium">Phòng Tổ chức Hành chính – Quản trị</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">03</td><td class="fw-medium">Phòng Tài chính Kế toán</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">04</td><td class="fw-medium">Phòng QLKH và Hợp tác quốc tế</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="page-sub-title">CÁC KHOA ĐÀO TẠO</h2>
+            <div class="table-responsive mb-5 shadow-sm" style="border-radius: 6px; overflow: hidden;">
+                <table class="table table-brand align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col" style="width: 50%;">Khối Kỹ thuật & Đại cương</th>
+                            <th scope="col" style="width: 50%;">Khối Kinh tế & Công nghệ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Khoa Khoa học cơ bản (CB01)</td>
+                            <td>Khoa Kinh tế (KT02)</td>
+                        </tr>
+                        <tr>
+                            <td>Khoa Cầu đường (CD01)</td>
+                            <td>Khoa Kinh tế xây dựng (KX01)</td>
+                        </tr>
+                        <tr>
+                            <td>Khoa Điện công nghiệp (DN02)</td>
+                            <td>Khoa Lý luận chính trị (ML02)</td>
+                        </tr>
+                        <tr>
+                            <td>Khoa Điện tử viễn thông (DT01)</td>
+                            <td>Khoa Tài nguyên môi trường (MT04)</td>
+                        </tr>
+                        <tr>
+                            <td>Khoa Hạ tầng đô thị (HT03)</td>
+                            <td>Khoa Công nghệ thông tin (TT01)</td>
+                        </tr>
+                        <tr>
+                            <td>Khoa Kiến trúc (KT01)</td>
+                            <td>Khoa Xây dựng (XD01)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\GioiThieu\CoCau.cshtml.cs ===
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace MUCE_MinhNhat.Pages.GioiThieu
+{
+    public class CoCauModel : PageModel
+    {
+        public void OnGet()
+        {
+        }
+    }
+}
+
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\GioiThieu\ThongDiep.cshtml ===
+@page
+@{
+    ViewData["Title"] = "Thông điệp của Hiệu trưởng";
+}
+
+<style>
+    /* Định dạng màu sắc và kiểu chữ chủ đạo */
+    .text-navy {
+        color: #002147;
+    }
+
+    /* Cố định tiêu đề chính 28px - Đồng bộ hệ thống */
+    .page-main-title {
+        color: #002147;
+        font-weight: 700;
+        font-size: 28px;
+        margin-top: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .page-divider {
+        height: 4px;
+        width: 80px;
+        background-color: #0d6efd;
+        margin-bottom: 2.5rem;
+    }
+
+    /* ĐỒNG NHẤT TOÀN BỘ CHỮ NỘI DUNG LÊN 18PX - TO, RÕ, ĐẸP */
+    .custom-content-body p,
+    .custom-content-body blockquote p {
+        font-size: 18px !important;
+        line-height: 1.7 !important;
+        color: #2b2b2b;
+    }
+
+    .custom-content-body blockquote {
+        border-left: 5px solid #0d6efd;
+        background-color: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: 8px;
+    }
+</style>
+
+<div class="container mt-4 custom-content-body">
+    <div class="row">
+        <div class="col-12">
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb" style="background: transparent; padding-left: 0; font-size: 16px;">
+                    <li class="breadcrumb-item"><a asp-page="/Index" class="text-decoration-none" style="color: #002147; font-weight: 700;">TRANG CHỦ</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: #0d6efd; font-weight: 700;">THÔNG ĐIỆP CỦA HIỆU TRƯỞNG</li>
+                </ol>
+            </nav>
+
+            <h1 class="page-main-title">THÔNG ĐIỆP CỦA HIỆU TRƯỞNG</h1>
+           
+
+            <div class="message-content">
+                <div class="mb-4 text-center">
+                    <img src="images/hieutruong.jpg" alt="Chân dung Hiệu trưởng" class="img-fluid rounded shadow mb-4" style="max-height: 550px; width: 100%; object-fit: cover;">
+                    <p class="fw-bold text-start text-navy" style="font-size: 19px !important;">Kính thưa quý vị đại biểu, quý thầy cô, các em sinh viên thân mến,</p>
+                </div>
+
+                <p style="text-align: justify; margin-bottom: 1.5rem;">Tôi vô cùng tự hào khi được đứng trước quý vị hôm nay, trong hành trình gần nửa thế kỷ hình thành và phát triển của Trường Đại học Xây dựng Miền Trung. Từ những ngày đầu còn là một cơ sở đào tạo nhỏ bé, đến nay chúng ta đã trở thành một địa chỉ uy tín trong lĩnh vực xây dựng, kiến trúc và kỹ thuật, góp phần quan trọng vào sự phát triển hạ tầng và đô thị của khu vực miền Trung – Tây Nguyên và cả nước.</p>
+
+                <p style="text-align: justify; margin-bottom: 1.5rem;">Sứ mệnh của chúng ta là đào tạo nguồn nhân lực chất lượng cao, có tri thức vững vàng, kỹ năng thực hành thành thạo và đạo đức nghề nghiệp trong sáng. Tôi tin rằng mỗi sinh viên MUCE sẽ mang trong mình khát vọng dựng xây quê hương, trở thành những kỹ sư, kiến trúc sư, nhà quản lý có tâm – có tầm.</p>
+
+                <blockquote class="my-4 shadow-sm">
+                    <p class="mb-0 fst-italic" style="color: #444;">Tầm nhìn của nhà trường là trở thành cơ sở giáo dục đại học hàng đầu trong lĩnh vực xây dựng, từng bước hội nhập quốc tế, đưa thương hiệu MUCE vươn xa. Để đạt được điều đó, chúng ta kiên định với những giá trị cốt lõi: <strong class="text-primary">Chất lượng – Hiệu quả – Sáng tạo – Hội nhập</strong>.</p>
+                </blockquote>
+
+                <p style="text-align: justify; margin-bottom: 1.5rem;">Tôi mong muốn đội ngũ giảng viên và cán bộ của trường sẽ tiếp tục giữ vững tinh thần trách nhiệm, đổi mới phương pháp giảng dạy, tăng cường nghiên cứu khoa học và mở rộng hợp tác quốc tế. Chính sự tận tâm và sáng tạo của quý thầy cô sẽ là nền tảng để MUCE phát triển mạnh mẽ.</p>
+
+                <p style="text-align: justify; margin-bottom: 1.5rem;">Các em sinh viên thân mến, tôi muốn gửi gắm đến các em một niềm tin: hãy nuôi dưỡng khát vọng, rèn luyện bản lĩnh, phát huy trí tuệ và tinh thần sáng tạo. Tương lai của đất nước sẽ được dựng xây từ chính đôi tay và khối óc của các em.</p>
+
+                <div class="message-signature mt-5 text-end border-top pt-3">
+                    <p class="mb-0">Trân trọng,</p>
+                    <div style="height: 60px;"></div>
+                    <p class="fw-bold mb-0 text-navy" style="font-size: 19px !important;">PGS.TS. Huỳnh Ngọc Hào</p>
+                    <p class="fst-italic text-muted small">(Hiệu trưởng)</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\GioiThieu\ThongDiep.cshtml.cs ===
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace MUCE_MinhNhat.Pages.GioiThieu
+{
+    public class ThongDiepModel : PageModel
+    {
+        public void OnGet()
+        {
+        }
+    }
+}
+
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\GioiThieu\TongQuan.cshtml ===
+@page
+@{
+    ViewData["Title"] = "Giới thiệu Phân hiệu tại Đà Nẵng";
+}
+
+<style>
+    /* Tổng quan văn bản */
+    .custom-content-body {
+        color: #334155; /* Màu chữ xám tối cao cấp, dịu mắt */
+    }
+
+    /* Tiêu đề chính 28px - To rõ, uy nghiêm, đồng bộ hệ thống */
+    .page-main-title {
+        color: #002147;
+        font-weight: 700;
+        font-size: 28px;
+        margin-top: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .page-divider {
+        height: 3px;
+        width: 60px;
+        background-color: #0d6efd;
+        margin-bottom: 2.5rem;
+    }
+
+    /* Tiêu đề phụ các mục lớn 22px */
+    .page-sub-title {
+        color: #002147;
+        font-weight: 700;
+        font-size: 22px;
+        margin-top: 3rem;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f1f5f9;
+    }
+
+    /* ĐỒNG NHẤT TOÀN BỘ CHỮ NỘI DUNG LÊN 18PX - TO, RÕ, ĐẸP */
+    .custom-content-body p,
+    .custom-content-body table,
+    .custom-content-body .alert-body {
+        font-size: 18px !important;
+        line-height: 1.75 !important;
+    }
+
+    /* THIẾT KẾ BẢNG THEO TONE LOGO TRƯỜNG (NAVY BLUE) - ĐỒNG BỘ */
+    .custom-content-body .table-brand {
+        border-collapse: collapse;
+        width: 100%;
+        border: 1px solid #e2e8f0;
+    }
+
+        /* Tiêu đề bảng mang màu sắc logo trường */
+        .custom-content-body .table-brand th {
+            font-weight: 600;
+            color: #ffffff;
+            background-color: #002147; /* Màu Xanh Navy của Logo */
+            border: 1px solid #002147;
+            padding: 14px 16px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Ô dữ liệu phẳng, tinh tế */
+        .custom-content-body .table-brand td {
+            padding: 14px 16px;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+        }
+
+        /* Hiệu ứng di chuột đổi màu dòng nhẹ nhàng */
+        .custom-content-body .table-brand tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+    /* Hộp thông tin dự án nâng cấp phẳng tinh giản */
+    .project-box {
+        background-color: #f8fafc;
+        border-left: 4px solid #0d6efd;
+        padding: 1.5rem;
+        border-radius: 0 6px 6px 0;
+    }
+</style>
+
+<div class="container mt-4 custom-content-body">
+    <div class="row">
+        <div class="col-12">
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb" style="background: transparent; padding-left: 0; font-size: 15px; margin-bottom: 1rem;">
+                    <li class="breadcrumb-item"><a asp-page="/Index" class="text-decoration-none" style="color: #64748b; font-weight: 600;">TRANG CHỦ</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: #0d6efd; font-weight: 600;">GIỚI THIỆU VỀ PHÂN HIỆU TẠI ĐÀ NẴNG</li>
+                </ol>
+            </nav>
+
+            <h1 class="page-main-title">GIỚI THIỆU VỀ PHÂN HIỆU TẠI ĐÀ NẴNG</h1>
+            
+
+            <div class="intro-text mb-4">
+                <p style="text-align: justify; margin-bottom: 1.5rem;">Phân hiệu Trường Đại học Xây dựng Miền Trung tại thành phố Đà Nẵng là đơn vị thuộc Trường Đại học Xây dựng Miền Trung (MUCE) - là cơ sở giáo dục đại học công lập trực thuộc Bộ Xây dựng, được thành lập theo <strong style="color: #002147;">"Quyết định số 2410/QĐ – BGDĐT ngày 18 tháng 07 năm 2017"</strong> của Bộ trưởng Bộ Giáo dục và Đào tạo.</p>
+
+                <p style="text-align: justify; margin-bottom: 0;">Phân hiệu đào tạo theo <strong class="text-primary">"định hướng ứng dụng"</strong>, với nhiệm vụ đào tạo và bồi dưỡng cán bộ khoa học kỹ thuật trình độ đại học, nghiên cứu khoa học và chuyển giao công nghệ trong lĩnh vực xây dựng, kiến trúc và các lĩnh vực kinh tế khác.</p>
+            </div>
+
+            <h2 class="page-sub-title">CÁC NGÀNH ĐÀO TẠO</h2>
+            <p class="fw-bold text-secondary mb-3">Hiện nay, Phân hiệu đang quản lý và đào tạo 10 ngành học gồm:</p>
+
+            <div class="table-responsive mb-4 shadow-sm" style="border-radius: 6px; overflow: hidden;">
+                <table class="table table-brand align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col" style="width: 12%;" class="text-center">STT</th>
+                            <th scope="col">Tên ngành đào tạo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="text-center fw-medium text-muted">01</td><td>Kỹ thuật xây dựng</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">02</td><td>Kỹ thuật CT giao thông</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">03</td><td>Quản lý xây dựng</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">04</td><td>Kiến trúc</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">05</td><td>Kỹ thuật cấp thoát nước</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">06</td><td>Logistic & Quản lý chuỗi cung ứng</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">07</td><td>Công nghệ thông tin</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">08</td><td>Công nghệ kỹ thuật ô tô</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">09</td><td>Thương mại điện tử</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">10</td><td>Quản trị kinh doanh</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="page-sub-title">ĐỘI NGŨ GIẢNG VIÊN & VIÊN CHỨC</h2>
+            <div class="table-responsive mb-4 shadow-sm" style="border-radius: 6px; overflow: hidden;">
+                <table class="table table-brand text-center align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="text-start">Phân loại nhân sự</th>
+                            <th scope="col" style="width: 20%;">Phó Giáo sư</th>
+                            <th scope="col" style="width: 20%;">Tiến sĩ</th>
+                            <th scope="col" style="width: 20%;">Thạc sĩ</th>
+                            <th scope="col" style="width: 20%;">Tổng số</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-start fw-bold text-secondary">Nhân sự cơ hữu tại Phân hiệu</td>
+                            <td>—</td>
+                            <td class="fw-bold text-navy">03</td>
+                            <td class="fw-bold text-navy">16</td>
+                            <td class="fw-bold text-navy bg-light">34</td>
+                        </tr>
+                        <tr>
+                            <td class="text-start fw-bold text-secondary">Giảng viên Nhà trường hỗ trợ</td>
+                            <td class="fw-bold text-primary">03</td>
+                            <td class="fw-bold text-primary">33</td>
+                            <td class="fw-bold text-primary">106</td>
+                            <td class="text-muted">—</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="page-sub-title">CƠ SỞ VẬT CHẤT & HẠ TẦNG</h2>
+            <div class="table-responsive mb-4 shadow-sm" style="border-radius: 6px; overflow: hidden;">
+                <table class="table table-brand align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col" style="width: 12%;" class="text-center">STT</th>
+                            <th scope="col">Hạng mục cơ sở vật chất</th>
+                            <th scope="col" style="width: 35%;" class="text-center">Thông số / Quy mô</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-center fw-medium text-muted">01</td>
+                            <td>Tổng diện tích đất</td>
+                            <td class="text-center fw-bold text-success">49.297 m2</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-medium text-muted">02</td>
+                            <td>Tổng diện tích sàn xây dựng</td>
+                            <td class="text-center fw-bold text-success">16.765 m2</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-medium text-muted">03</td>
+                            <td>Tổng số phòng học lý thuyết</td>
+                            <td class="text-center fw-bold text-success">32 phòng</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-medium text-muted">04</td>
+                            <td>Ký túc xá</td>
+                            <td class="text-center fw-bold text-success">360 chỗ</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="project-box mb-5">
+                <div class="alert-body">
+                    <h5 class="fw-bold text-navy" style="font-size: 20px; margin-bottom: 0.6rem;">DỰ ÁN NÂNG CẤP (2024-2026)</h5>
+                    <p class="mb-0 text-secondary" style="text-align: justify;">Xây dựng Nhà thi đấu đa năng (1520m2), Khu xưởng thí nghiệm (960m2) và cải tạo toàn bộ khuôn viên, thư viện theo Quyết định số 448/QĐ-BXD.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\GioiThieu\TongQuan.cshtml.cs ===
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace MUCE_MinhNhat.Pages.GioiThieu
+{
+    public class TongQuanModel : PageModel
+    {
+        public void OnGet()
+        {
+        }
+    }
+}
+
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\Shared\_Layout.cshtml ===
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - MUCE Đà Nẵng</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+    <header id="header">
+        <div class="top-header-bar bg-primary text-white">
+            <div class="container d-flex align-items-center justify-content-between py-2">
+                <a asp-page="/Index" class="d-flex align-items-center text-decoration-none text-white">
+                    <img src="~/images/logo.png" alt="Logo" style="height: 60px; width: auto;">
+                    <div class="school-name-hust ps-3">
+                        <h1 class="mb-0 fs-4 fw-bold">ĐẠI HỌC XÂY DỰNG MIỀN TRUNG</h1>
+                        <p class="mb-0 small">PHÂN HIỆU TẠI THÀNH PHỐ ĐÀ NẴNG</p>
+                    </div>
+                </a>
+                <div class="functional-links">
+                    <a href="#" class="btn btn-sm btn-outline-light">Đăng nhập</a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar navbar-expand-lg main-nav-hust shadow-sm bg-white">
+            <div class="container">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+                    <ul class="navbar-nav" style="font-size: 16px;">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-bold px-3" asp-page="/Index">TRANG CHỦ</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark fw-bold px-3"
+                               asp-page="/GioiThieu/ThongDiep"
+                               role="button">
+                                GIỚI THIỆU
+                            </a>
+                            <ul class="dropdown-menu shadow border-0 py-2" style="border-radius: 6px;">
+                                <li><a class="dropdown-item py-2 px-3" asp-page="/GioiThieu/ThongDiep">THÔNG ĐIỆP TỪ HIỆU TRƯỞNG</a></li>
+                                <li><a class="dropdown-item py-2 px-3" asp-page="/GioiThieu/TongQuan">GIỚI THIỆU PHÂN HIỆU ĐÀ NẴNG</a></li>
+                                <li><a class="dropdown-item py-2 px-3" asp-page="/GioiThieu/CoCau">CƠ CẤU TỔ CHỨC</a></li>
+                                <li><a class="dropdown-item py-2 px-3" asp-page="/GioiThieu/LichSu">LỊCH SỬ HÌNH THÀNH</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-bold px-3" href="https://tuyensinh.muce.edu.vn/" target="_blank">TUYỂN SINH</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-bold px-3" asp-page="/TinTuc">TIN TỨC</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark fw-bold px-3"
+                               asp-page="/DaoTao/TongQuan"
+                               role="button">
+                                CHƯƠNG TRÌNH ĐÀO TẠO
+                            </a>
+                            <ul class="dropdown-menu shadow border-0 py-2" style="border-radius: 6px;">
+                                <li><a class="dropdown-item py-2 px-3" asp-page="/DaoTao/DaiHocChinhQuy">ĐẠI HỌC CHÍNH QUY</a></li>
+                                <li><a class="dropdown-item py-2 px-3" asp-page="/DaoTao/VuaLamVuaHoc">VỪA LÀM VỪA HỌC</a></li>
+                                <li><a class="dropdown-item py-2 px-3" asp-page="/DaoTao/CaoHoc">SAU ĐẠI HỌC (THẠC SĨ)</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-bold px-3" asp-page="/LienHe">LIÊN HỆ</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="main-footer bg-dark text-white pt-5 pb-3 mt-5">
+        <div class="container text-center text-md-start">
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <h5 class="fw-bold text-white">MUCE ĐÀ NẴNG</h5>
+                    <p class="small text-white-50">544 Nguyễn Lương Bằng, Hòa Hiệp Nam, Liên Chiểu, Đà Nẵng</p>
+                </div>
+                <div class="col-lg-6 text-md-end">
+                    <p class="small text-secondary">© 2026 Bản quyền thuộc về MUCE Đà Nẵng</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\Shared\_ValidationScriptsPartial.cshtml ===
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\Error.cshtml ===
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<h1 class="text-danger">Error.</h1>
+<h2 class="text-danger">An error occurred while processing your request.</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<h3>Development Mode</h3>
+<p>
+    Swapping to the <strong>Development</strong> environment displays detailed information about the error that occurred.
+</p>
+<p>
+    <strong>The Development environment shouldn't be enabled for deployed applications.</strong>
+    It can result in displaying sensitive information from exceptions to end users.
+    For local debugging, enable the <strong>Development</strong> environment by setting the <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong>
+    and restarting the app.
+</p>
+
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\Error.cshtml.cs ===
+using System.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace MUCE_MinhNhat.Pages
+{
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    [IgnoreAntiforgeryToken]
+    public class ErrorModel : PageModel
+    {
+        public string? RequestId { get; set; }
+
+        public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
+
+        private readonly ILogger<ErrorModel> _logger;
+
+        public ErrorModel(ILogger<ErrorModel> logger)
+        {
+            _logger = logger;
+        }
+
+        public void OnGet()
+        {
+            RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier;
+        }
+    }
+
+}
+
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\Index.cshtml ===
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<style>
+    /* ĐỒNG NHẤT CHỮ NỘI DUNG LÊN 18PX */
+    .custom-index-body p,
+    .custom-index-body ul li {
+        font-size: 18px !important;
+        line-height: 1.75 !important;
+        color: #475569;
+    }
+
+    /* Tiêu đề phần 28px - Chuẩn hệ thống */
+    .section-main-title {
+        color: #002147;
+        font-weight: 700;
+        font-size: 28px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+    }
+
+    .section-divider {
+        height: 3px;
+        width: 60px;
+        background-color: #0d6efd;
+        margin: 0 auto 3.5rem auto;
+    }
+
+    /* 1. KHỐI HERO BANNER LỚN */
+    .hero-section {
+        min-height: 550px;
+        background: linear-gradient(rgba(0, 33, 71, 0.85), rgba(0, 33, 71, 0.85)), url('/images/campus-bg.jpg') center/cover no-repeat;
+    }
+
+    .text-brand-yellow {
+        color: #ffc107 !important;
+    }
+
+    /* Nút phẳng hình chữ nhật, vuông vức không bo góc */
+    .btn-rect-brand {
+        background-color: #ffc107;
+        color: #002147 !important;
+        font-weight: 700;
+        padding: 12px 28px;
+        font-size: 16px;
+        border-radius: 0px !important;
+        border: none;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .btn-rect-brand:hover {
+            background-color: #ffffff;
+            color: #002147 !important;
+        }
+
+    .btn-rect-outline {
+        color: #ffffff !important;
+        border: 2px solid #ffffff;
+        font-weight: 600;
+        padding: 10px 28px;
+        font-size: 16px;
+        border-radius: 0px !important;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .btn-rect-outline:hover {
+            background-color: #ffffff;
+            color: #002147 !important;
+        }
+
+    /* 2. THANH THỐNG KÊ SỐ LIỆU */
+    .stats-number {
+        color: #002147 !important;
+        font-weight: 800;
+        font-size: 36px;
+    }
+
+    .stats-bar small {
+        font-size: 15px;
+        font-weight: 600;
+        color: #64748b;
+        text-transform: uppercase;
+    }
+
+    /* 3. KHỐI CHƯƠNG TRÌNH ĐÀO TẠO (Rút gọn từ trang tổng quan) */
+    .home-program-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        overflow: hidden;
+        height: 100%;
+    }
+
+    .home-program-img-box {
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+        background-color: #f1f5f9;
+    }
+
+    .home-program-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .btn-program-link {
+        color: #002147;
+        border: 1px solid #002147;
+        padding: 8px 20px;
+        font-weight: 600;
+        font-size: 15px;
+        border-radius: 0px !important; /* Vuông vức */
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+        .btn-program-link:hover {
+            background-color: #002147;
+            color: #ffffff;
+        }
+
+    /* 4. KHỐI LƯỚI TIN TỨC (Đồng bộ từ trang TinTuc) */
+    .news-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        overflow: hidden;
+        height: 100%;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05) !important;
+        }
+
+    .news-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover; /* ÉP ẢNH CHUẨN ĐÉT KHÔNG BỊ PHÌNH MOP */
+        object-position: center;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .news-body {
+        padding: 1.25rem;
+    }
+
+    .news-title {
+        font-size: 18px !important;
+        font-weight: 600;
+        color: #1e293b;
+        line-height: 1.5;
+        margin-bottom: 0.75rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+        .news-title a {
+            color: #1e293b;
+            text-decoration: none;
+        }
+
+            .news-title a:hover {
+                color: #002147;
+            }
+
+    .news-date {
+        font-size: 14px;
+        color: #94a3b8;
+        font-weight: 500;
+    }
+</style>
+
+<div class="custom-index-body">
+
+    <section class="hero-section text-white d-flex align-items-center">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h6 class="text-brand-yellow fw-bold text-uppercase mb-3" style="letter-spacing: 1px;">Trường Đại học Xây dựng Miền Trung</h6>
+                    <h1 class="display-4 fw-bold mb-4" style="line-height: 1.2;">PHÂN HIỆU TẠI <br> THÀNH PHỐ ĐÀ NẴNG</h1>
+                    <p class="fs-5 mb-4 opacity-90">Nơi đào tạo nguồn nhân lực kỹ thuật chất lượng cao, khơi nguồn tư duy sáng tạo và kiến tạo tương lai vững chắc.</p>
+                    <div class="d-flex gap-3">
+                        <a asp-page="/DaoTao/TongQuan" class="btn-rect-brand shadow">Khám phá Chương trình</a>
+                        <a href="https://tuyensinh.muce.edu.vn/" target="_blank" class="btn-rect-outline">Tuyển sinh 2026</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-bar bg-white shadow-sm py-4position-relative" style="z-index: 10; margin-top: -30px; border-radius: 4px; max-width: 1140px; margin-left: auto; margin-right: auto;">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 border-end col-6 mb-3 mb-md-0">
+                    <h2 class="stats-number mb-0">10</h2> <small>Ngành đào tạo</small>
+                </div>
+                <div class="col-md-3 border-end col-6 mb-3 mb-md-0">
+                    <h2 class="stats-number mb-0">145+</h2> <small>PGS, TS, Thạc sĩ</small>
+                </div>
+                <div class="col-md-3 border-end col-6">
+                    <h2 class="stats-number mb-0">05 ha</h2> <small>Diện tích khuôn viên</small>
+                </div>
+                <div class="col-md-3 col-6">
+                    <h2 class="stats-number mb-0">1.7M+</h2> <small>Tài liệu số hóa</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light mt-4">
+        <div class="container py-3">
+            <div class="text-center">
+                <h2 class="section-main-title">Chương trình Đào tạo</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="home-program-card shadow-sm p-3 text-center">
+                        <div class="home-program-img-box mb-3 rounded">
+                            <img src="~/images/dh.jpg" class="home-program-img" alt="Đại học">
+                        </div>
+                        <h4 class="fw-bold fs-5 mb-3" style="color: #002147;">ĐẠI HỌC CHÍNH QUY</h4>
+                        <a asp-page="/DaoTao/DaiHocChinhQuy" class="btn-program-link d-block">Xem chi tiết</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="home-program-card shadow-sm p-3 text-center">
+                        <div class="home-program-img-box mb-3 rounded">
+                            <img src="~/images/sdh.jpg" class="home-program-img" alt="Sau Đại học">
+                        </div>
+                        <h4 class="fw-bold fs-5 mb-3" style="color: #002147;">SAU ĐẠI HỌC (THẠC SĨ)</h4>
+                        <a asp-page="/DaoTao/CaoHoc" class="btn-program-link d-block">Xem chi tiết</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="home-program-card shadow-sm p-3 text-center">
+                        <div class="home-program-img-box mb-3 rounded">
+                            <img src="~/images/lt.jpg" class="home-program-img" alt="Liên thông">
+                        </div>
+                        <h4 class="fw-bold fs-5 mb-3" style="color: #002147;">ĐÀO TẠO LIÊN THÔNG</h4>
+                        <a asp-page="/DaoTao/VuaLamVuaHoc" class="btn-program-link d-block">Xem chi tiết</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="home-program-card shadow-sm p-3 text-center">
+                        <div class="home-program-img-box mb-3 rounded">
+                            <img src="~/images/cd.jpg" class="home-program-img" alt="Cao đẳng">
+                        </div>
+                        <h4 class="fw-bold fs-5 mb-3" style="color: #002147;">HỆ CAO ĐẲNG CHÍNH QUY</h4>
+                        <a asp-page="/DaoTao/CaoDang" class="btn-program-link d-block">Xem chi tiết</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-white">
+        <div class="container py-3">
+            <div class="text-center">
+                <h2 class="section-main-title">Tin tức & Sự kiện nổi bật</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card shadow-sm">
+                        <img src="~/images/tin1.jpg" class="news-img" alt="Tin 1" />
+                        <div class="news-body">
+                            <h3 class="news-title">
+                                <a asp-page="/TinTuc">MUCE Đà Nẵng - Không gian học thuật và đổi mới sáng tạo thu hút các tài năng trẻ năm 2026</a>
+                            </h3>
+                            <div class="news-date">25/05/2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card shadow-sm">
+                        <img src="~/images/tin2.jpg" class="news-img" alt="Tin 2" />
+                        <div class="news-body">
+                            <h3 class="news-title">
+                                <a asp-page="/TinTuc">Lễ trao bằng tốt nghiệp Thạc sĩ, Kỹ sư và Kiến trúc sư đợt 1 năm học 2025 - 2026 tại Phân hiệu</a>
+                            </h3>
+                            <div class="news-date">23/05/2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card shadow-sm">
+                        <img src="~/images/tin3.jpg" class="news-img" alt="Tin 3" />
+                        <div class="news-body">
+                            <h3 class="news-title">
+                                <a asp-page="/TinTuc">Mở rộng và ký kết hợp tác chiến lược toàn diện về đào tạo công nghệ với các đối tác doanh nghiệp lớn</a>
+                            </h3>
+                            <div class="news-date">22/05/2026</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <a asp-page="/TinTuc" class="btn-program-link px-4 py-2">XEM TẤT CẢ TIN TỨC</a>
+            </div>
+        </div>
+    </section>
+
+</div>
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\Index.cshtml.cs ===
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace MUCE_MinhNhat.Pages
+{
+    public class IndexModel : PageModel
+    {
+        private readonly ILogger<IndexModel> _logger;
+
+        public IndexModel(ILogger<IndexModel> logger)
+        {
+            _logger = logger;
+        }
+
+        public void OnGet()
+        {
+
+        }
+    }
+}
+
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\TinTuc.cshtml ===
+@page
+@{
+    ViewData["Title"] = "Tin tức & Sự kiện";
+}
+
+<style>
+    /* Tổng quan văn bản */
+    .custom-content-body {
+        color: #334155;
+    }
+
+    /* Tiêu đề chính 28px - Đồng bộ hệ thống */
+    .page-main-title {
+        color: #002147;
+        font-weight: 700;
+        font-size: 28px;
+        margin-top: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .page-divider {
+        height: 3px;
+        width: 60px;
+        background-color: #0d6efd;
+        margin-bottom: 2.5rem;
+    }
+
+    /* Bộ nút lọc hình chữ nhật vuông vức, tách rời */
+    .filter-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+        background: #ffffff;
+        color: #002147;
+        border: 1px solid #002147;
+        padding: 10px 22px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 0px !important;
+        transition: all 0.2s ease-in-out;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #002147;
+            color: #ffffff !important;
+            border-color: #002147;
+        }
+
+    /* Thẻ hiển thị lưới tin tức */
+    .news-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        overflow: hidden;
+        height: 100%;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05) !important;
+        }
+
+    .news-img-placeholder {
+        width: 100%;
+        height: 220px;
+        background-color: #f1f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #94a3b8;
+        font-size: 15px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .news-body {
+        padding: 1.25rem;
+    }
+
+    .news-title {
+        font-size: 18px !important;
+        font-weight: 600;
+        color: #1e293b;
+        line-height: 1.5;
+        margin-bottom: 0.75rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .news-link {
+        color: #1e293b;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+        .news-link:hover {
+            color: #002147;
+        }
+
+    .news-date {
+        font-size: 14px;
+        color: #94a3b8;
+        font-weight: 500;
+    }
+
+    /* Tinh chỉnh nội dung hiển thị trong Popup (Modal) tối giản */
+    .custom-modal .modal-content {
+        border-radius: 6px;
+        border: none;
+    }
+
+    .custom-modal .modal-header {
+        background-color: #f8fafc;
+        border-bottom: 1px solid #e2e8f0;
+        color: #002147;
+    }
+
+    .custom-modal .modal-title {
+        font-weight: 700;
+        font-size: 20px;
+    }
+
+    .custom-modal .modal-body {
+        font-size: 18px !important;
+        line-height: 1.75;
+        color: #334155;
+    }
+    /* Ép ảnh tin tức chuẩn chỉnh theo tỉ lệ vàng */
+    .news-img {
+        width: 100%; /* Chiều rộng phủ kín 100% card chứa */
+        height: 220px; /* Cố định chiều cao chuẩn cho tất cả các ảnh */
+        object-fit: cover; /* THẦN CHÚ: Tự động cắt gọn ảnh theo khung, không lo bị móp hay méo hình */
+        object-position: center; /* Giữ tâm ảnh luôn ở chính giữa khung hình */
+        border-bottom: 1px solid #e2e8f0;
+    }
+</style>
+
+<div class="container mt-4 custom-content-body">
+    <div class="row">
+        <div class="col-12">
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb" style="background: transparent; padding-left: 0; font-size: 15px; margin-bottom: 1rem;">
+                    <li class="breadcrumb-item"><a asp-page="/Index" class="text-decoration-none" style="color: #64748b; font-weight: 600;">TRANG CHỦ</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: #0d6efd; font-weight: 600;">TIN TỨC & SỰ KIỆN</li>
+                </ol>
+            </nav>
+
+            <h1 class="page-main-title">TIN TỨC & SỰ KIỆN</h1>
+            
+
+            <div class="filter-container">
+                <a href="#" class="filter-btn active">Hoạt động chung</a>
+                <a href="#" class="filter-btn">Công tác Đảng và Đoàn thể</a>
+                <a href="#" class="filter-btn">Tuyển sinh - Đào tạo - CTSV</a>
+                <a href="#" class="filter-btn">Khoa học - Công nghệ - ĐMST</a>
+                <a href="#" class="filter-btn">Hợp tác - Đối ngoại - Truyền thông</a
+            </div>
+
+            <div class="row g-4 mb-5">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card shadow-sm">
+                        <div class="news-img-placeholder"><img src="~/images/T1.jpg" class="news-img" alt="Tin tức 1" /></div>
+                        <div class="news-body">
+                            <h3 class="news-title">
+                                <span class="news-link" data-bs-toggle="modal" data-bs-target="#modalTin1">TRỌN VẸN NIỀM VUI VÀ CẢM XÚC TRONG NGÀY LỄ TRAO BẰNG TỐT NGHIỆP KỸ SƯ NĂM 2026  - PHÂN HIỆU TRƯỜNG ĐHXD MIỀN TRUNG TP. ĐÀ NẴNG</span>
+                            </h3>
+                            <div class="news-date">25/05/2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card shadow-sm">
+                        <div class="news-img-placeholder"><<img src="~/images/T2.jpg" class="news-img" alt="Tin tức 2" /></div>
+                        <div class="news-body">
+                            <h3 class="news-title">
+                                <span class="news-link" data-bs-toggle="modal" data-bs-target="#modalTin2">LỄ BẾ MẠC GIẢI BÓNG CHUYỀN TRUYỀN THỐNG SINH VIÊN PHÂN HIỆU LẦN THỨ 6 - NĂM 2026 - KỶ NIỆM 95 NĂM THÀNH LẬP ĐOÀN TNCS HỒ CHÍ MINH </span>
+                            </h3>
+                            <div class="news-date">23/05/2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card shadow-sm">
+                        <div class="news-img-placeholder"><img src="~/images/T3.jpg" class="news-img" alt="Tin tức 3" /></div>
+                        <div class="news-body">
+                            <h3 class="news-title">
+                                <span class="news-link" data-bs-toggle="modal" data-bs-target="#modalTin3">NGÀY CHỦ NHẬT XANH – LẦN 2 NĂM 2026 </span>
+                            </h3>
+                            <div class="news-date">22/05/2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card shadow-sm">
+                        <div class="news-img-placeholder"><img src="~/images/T4.jpg" class="news-img" alt="Tin tức 4" /></div>
+                        <div class="news-body">
+                            <h3 class="news-title">
+                                <span class="news-link" data-bs-toggle="modal" data-bs-target="#modalTin4">ĐẠI HỘI ĐẠI BIỂU HỘI SINH VIÊN VIỆT NAM TRƯỜNG ĐẠI HỌC XÂY DỰNG MIỀN TRUNG LẦN THỨ IX, NHIỆM KỲ 2025-2028</span>
+                            </h3>
+                            <div class="news-date">20/05/2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card shadow-sm">
+                        <div class="news-img-placeholder"><img src="~/images/T5.jpg" class="news-img" alt="Tin tức 5" /></div>
+                        <div class="news-body">
+                            <h3 class="news-title">
+                                <span class="news-link" data-bs-toggle="modal" data-bs-target="#modalTin5">ĐẠI HỘI ĐẠI BIỂU LIÊN CHI HỘI SINH VIÊN PHÂN HIỆU ĐÀ NẴNG – TRƯỜNG ĐẠI HỌC XÂY DỰNG MIỀN TRUNG</span>
+                            </h3>
+                            <div class="news-date">18/05/2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card shadow-sm">
+                        <div class="news-img-placeholder"><img src="~/images/T6.jpg" class="news-img" alt="Tin tức 6" /></div>
+                        <div class="news-body">
+                            <h3 class="news-title">
+                                <span class="news-link" data-bs-toggle="modal" data-bs-target="#modalTin6">CHƯƠNG TRÌNH KỈ NIỆM 76 NĂM NGÀY TRUYỀN THỐNG HỌC SINH, SINH VIÊN VÀ HỘI SINH VIÊN VIỆT NAM</span>
+                            </h3>
+                            <div class="news-date">15/05/2026</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade custom-modal" id="modalTin1" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">CHI TIẾT TIN TỨC</h5>
+                <button type="button" class="btn-close" data-bs-shadow="none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <h4 class="fw-bold mb-3" style="color: #002147;">MUCE Đà Nẵng - Không gian học thuật và đổi mới sáng tạo thu hút các tài năng trẻ năm 2026</h4>
+                <p class="text-muted small mb-4">Ngày đăng: 25/05/2026 | Chuyên mục: Hoạt động chung</p>
+                <p style="text-align: justify;">Đây là nội dung chi tiết của bài viết thứ nhất. Bạn có thể tự do chỉnh sửa, thêm thắt các thông tin giới thiệu về hoạt động học thuật, các cuộc thi nghiên cứu khoa học hoặc chào đón tân sinh viên tại Phân hiệu Đà Nẵng tại đây một cách dễ dàng.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade custom-modal" id="modalTin2" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">CHI TIẾT TIN TỨC</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <h4 class="fw-bold mb-3" style="color: #002147;">Lễ trao bằng tốt nghiệp Thạc sĩ, Kỹ sư và Kiến trúc sư đợt 1 năm học 2025 - 2026 tại Phân hiệu</h4>
+                <p class="text-muted small mb-4">Ngày đăng: 23/05/2026 | Chuyên mục: Hoạt động chung</p>
+                <p style="text-align: justify;">Nội dung chi tiết bài viết số 2. Mô tả lại không khí trang trọng của buổi lễ tốt nghiệp, số lượng học viên và sinh viên được vinh danh, cùng những lời dặn dò đầy tâm huyết từ Ban Giám đốc Phân hiệu gửi tới các tân Thạc sĩ, Kỹ sư.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade custom-modal" id="modalTin3" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">CHI TIẾT TIN TỨC</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <h4 class="fw-bold mb-3" style="color: #002147;">Mở rộng và ký kết hợp tác chiến lược toàn diện về đào tạo công nghệ với các đối tác doanh nghiệp lớn</h4>
+                <p class="text-muted small mb-4">Ngày đăng: 22/05/2026 | Chuyên mục: Hoạt động chung</p>
+                <p style="text-align: justify;">Nội dung chi tiết bài viết số 3. Thông tin về việc ký kết biên bản ghi nhớ (MOU) giữa nhà trường và các doanh nghiệp công nghệ, tập đoàn xây dựng hàng đầu, mở ra hàng trăm cơ hội thực tập và việc làm trực tiếp cho sinh viên.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade custom-modal" id="modalTin4" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">CHI TIẾT TIN TỨC</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <h4 class="fw-bold mb-3" style="color: #002147;">Khai mạc hội thao sinh viên Phân hiệu chào mừng kỷ niệm các ngày lễ lớn trong năm</h4>
+                <p class="text-muted small mb-4">Ngày đăng: 20/05/2026 | Chuyên mục: Hoạt động chung</p>
+                <p style="text-align: justify;">Nội dung chi tiết bài viết số 4. Ghi nhận các hoạt động thi đấu thể thao sôi nổi của sinh viên các khoa, tạo sân chơi lành mạnh nâng cao thể chất và thắt chặt tinh thần đoàn kết trong toàn Phân hiệu.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade custom-modal" id="modalTin5" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">CHI TIẾT TIN TỨC</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <h4 class="fw-bold mb-3" style="color: #002147;">Đoàn viên thanh niên tích cực ra quân chiến dịch tình nguyện hè xanh tại địa bàn thành phố Đà Nẵng</h4>
+                <p class="text-muted small mb-4">Ngày đăng: 18/05/2026 | Chuyên mục: Hoạt động chung</p>
+                <p style="text-align: justify;">Nội dung chi tiết bài viết số 5. Phản ánh tinh thần xung kích, tình nguyện vì cộng đồng của tuổi trẻ MUCE qua các phần việc ý nghĩa như cải tạo cảnh quan môi trường, giúp đỡ gia đình chính sách.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade custom-modal" id="modalTin6" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">CHI TIẾT TIN TỨC</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <h4 class="fw-bold mb-3" style="color: #002147;">Hội nghị Khoa học cán bộ trẻ và học viên cao học năm 2026: Đẩy mạnh các nghiên cứu mang tính ứng dụng cao</h4>
+                <p class="text-muted small mb-4">Ngày đăng: 15/05/2026 | Chuyên mục: Hoạt động chung</p>
+                <p style="text-align: justify;">Nội dung chi tiết bài viết số 6. Tổng hợp các báo cáo khoa học chất lượng cao, mang tính đột phá thực tiễn thuộc ngành xây dựng, kiến trúc đã được hội đồng chuyên môn đánh giá xuất sắc trong kỳ hội nghị vừa qua.</p>
+            </div>
+        </div>
+    </div>
+</div>
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\TinTuc.cshtml.cs ===
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace MUCE_MinhNhat.Pages
+{
+    public class TinTucModel : PageModel
+    {
+        public void OnGet()
+        {
+        }
+    }
+}
+
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\_ViewImports.cshtml ===
+@using MUCE_MinhNhat
+@namespace MUCE_MinhNhat.Pages
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Pages\_ViewStart.cshtml ===
+@{
+    Layout = "_Layout";
+}
+
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Properties\launchSettings.json ===
+{
+  "$schema": "http://json.schemastore.org/launchsettings.json",
+  "iisSettings": {
+    "windowsAuthentication": false,
+    "anonymousAuthentication": true,
+    "iisExpress": {
+      "applicationUrl": "http://localhost:23116",
+      "sslPort": 44390
+    }
+  },
+  "profiles": {
+    "http": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "applicationUrl": "http://localhost:5264",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "https": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "applicationUrl": "https://localhost:7143;http://localhost:5264",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "IIS Express": {
+      "commandName": "IISExpress",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
+
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\appsettings.Development.json ===
+{
+  "DetailedErrors": true,
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  }
+}
+
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\appsettings.json ===
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}
+
+=== C:\Users\Admin\Desktop\MUCE-MinhNhat\MUCE-MinhNhat\Program.cs ===
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddRazorPages();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Error");
+    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+app.UseRouting();
+
+app.UseAuthorization();
+
+app.MapRazorPages();
+
+app.Run();
+

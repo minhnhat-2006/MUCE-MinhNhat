@@ -1,0 +1,178 @@
+﻿@page
+@model MUCE_MinhNhat.Pages.GioiThieu.CoCauModel
+@{
+    ViewData["Title"] = "Cơ cấu Tổ chức Bộ máy";
+}
+
+<style>
+    /* Tổng quan văn bản */
+    .custom-content-body {
+        color: #334155; /* Màu chữ xám tối cao cấp, dịu mắt */
+    }
+
+    /* Tiêu đề chính 28px - Đậm, sang trọng */
+    .page-main-title {
+        color: #002147;
+        font-weight: 700;
+        font-size: 28px;
+        margin-top: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+  
+    /* Tiêu đề mục lớn 22px */
+    .page-sub-title {
+        color: #002147;
+        font-weight: 700;
+        font-size: 22px;
+        margin-top: 3rem;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f1f5f9;
+    }
+
+    /* Đồng nhất kích thước chữ nội dung 18px */
+    .custom-content-body p,
+    .custom-content-body table,
+    .custom-content-body dl,
+    .custom-content-body .card-body {
+        font-size: 18px !important;
+        line-height: 1.75 !important;
+    }
+
+    /* Khối Hội đồng: Thiết kế phẳng tinh giản theo tone xám xanh nhẹ */
+    .council-box {
+        background-color: #f8fafc;
+        border-left: 4px solid #002147;
+        padding: 1.5rem;
+        border-radius: 0 6px 6px 0;
+    }
+
+    /* THIẾT KẾ BẢNG THEO TONE LOGO TRƯỜNG (NAVY BLUE) */
+    .custom-content-body .table-brand {
+        border-collapse: collapse;
+        width: 100%;
+        border: 1px solid #e2e8f0;
+    }
+
+        /* Tiêu đề bảng mang màu sắc logo trường */
+        .custom-content-body .table-brand th {
+            font-weight: 600;
+            color: #ffffff;
+            background-color: #002147; /* Màu Xanh Navy chuẩn Logo */
+            border: 1px solid #002147;
+            padding: 14px 16px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Ô dữ liệu phẳng, tinh tế */
+        .custom-content-body .table-brand td {
+            padding: 14px 16px;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+        }
+
+        /* Hiệu ứng di chuột đổi màu dòng nhẹ nhàng */
+        .custom-content-body .table-brand tbody tr:hover {
+            background-color: #f8fafc;
+        }
+</style>
+
+<div class="container mt-4 custom-content-body">
+    <div class="row">
+        <div class="col-12">
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb" style="background: transparent; padding-left: 0; font-size: 15px; margin-bottom: 1rem;">
+                    <li class="breadcrumb-item"><a asp-page="/Index" class="text-decoration-none" style="color: #64748b; font-weight: 600;">TRANG CHỦ</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: #0d6efd; font-weight: 600;">CƠ CẤU TỔ CHỨC BỘ MÁY</li>
+                </ol>
+            </nav>
+
+            <h1 class="page-main-title">CƠ CẤU TỔ CHỨC BỘ MÁY</h1>
+           
+
+            <div class="council-box mb-4">
+                <h2 class="mt-0 mb-2 fw-bold" style="color: #002147; font-size: 20px;">HỘI ĐỒNG PHÂN HIỆU TRƯỜNG</h2>
+                <p class="mb-0 text-secondary" style="text-align: justify;">
+                    Hội đồng Phân hiệu trường bao gồm: cán bộ lãnh đạo, đại diện giảng viên trong Phân hiệu. Ngoài ra, Hội đồng mời đại diện các nhà quản lý, doanh nghiệp, nhà khoa học tham gia.
+                </p>
+            </div>
+
+            <h2 class="page-sub-title">BAN GIÁM ĐỐC</h2>
+            <div class="py-2 mb-4">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3 fw-bold" style="color: #002147;">Giám đốc Phân hiệu</dt>
+                    <dd class="col-sm-9 text-secondary mb-4" style="text-align: justify;">
+                        Thực hiện chế độ thủ trưởng chịu trách nhiệm trước Hiệu trưởng Trường Đại học Xây dựng Miền Trung về toàn bộ hoạt động của Phân hiệu theo pháp luật và quy chế.
+                    </dd>
+
+                    <dt class="col-sm-3 fw-bold" style="color: #002147;">Các Phó Giám đốc</dt>
+                    <dd class="col-sm-9 text-secondary mb-0" style="text-align: justify;">
+                        Giúp việc cho Giám đốc phân hiệu thực hiện theo chức trách, nhiệm vụ của các lĩnh vực phụ trách được phân công.
+                    </dd>
+                </dl>
+            </div>
+
+            <h2 class="page-sub-title">CÁC PHÒNG CHỨC NĂNG</h2>
+            <div class="table-responsive mb-4 shadow-sm" style="border-radius: 6px; overflow: hidden;">
+                <table class="table table-brand align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col" style="width: 12%;" class="text-center">STT</th>
+                            <th scope="col">Tên phòng chức năng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="text-center fw-medium text-muted">01</td><td class="fw-medium">Phòng Quản lý đào tạo - CT HSSV</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">02</td><td class="fw-medium">Phòng Tổ chức Hành chính – Quản trị</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">03</td><td class="fw-medium">Phòng Tài chính Kế toán</td></tr>
+                        <tr><td class="text-center fw-medium text-muted">04</td><td class="fw-medium">Phòng QLKH và Hợp tác quốc tế</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="page-sub-title">CÁC KHOA ĐÀO TẠO</h2>
+            <div class="table-responsive mb-5 shadow-sm" style="border-radius: 6px; overflow: hidden;">
+                <table class="table table-brand align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col" style="width: 50%;">Khối Kỹ thuật & Đại cương</th>
+                            <th scope="col" style="width: 50%;">Khối Kinh tế & Công nghệ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Khoa Khoa học cơ bản (CB01)</td>
+                            <td>Khoa Kinh tế (KT02)</td>
+                        </tr>
+                        <tr>
+                            <td>Khoa Cầu đường (CD01)</td>
+                            <td>Khoa Kinh tế xây dựng (KX01)</td>
+                        </tr>
+                        <tr>
+                            <td>Khoa Điện công nghiệp (DN02)</td>
+                            <td>Khoa Lý luận chính trị (ML02)</td>
+                        </tr>
+                        <tr>
+                            <td>Khoa Điện tử viễn thông (DT01)</td>
+                            <td>Khoa Tài nguyên môi trường (MT04)</td>
+                        </tr>
+                        <tr>
+                            <td>Khoa Hạ tầng đô thị (HT03)</td>
+                            <td>Khoa Công nghệ thông tin (TT01)</td>
+                        </tr>
+                        <tr>
+                            <td>Khoa Kiến trúc (KT01)</td>
+                            <td>Khoa Xây dựng (XD01)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>

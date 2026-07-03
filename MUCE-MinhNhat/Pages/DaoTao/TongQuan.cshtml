@@ -1,0 +1,177 @@
+﻿@page
+@{
+    ViewData["Title"] = "Tổng quan Chương trình Đào tạo";
+}
+
+<style>
+    /* Tổng quan văn bản */
+    .custom-content-body {
+        color: #334155; /* Màu chữ xám tối cao cấp, dịu mắt */
+    }
+
+    /* Tiêu đề chính 28px - To rõ, uy nghiêm, đồng bộ hệ thống */
+    .page-main-title {
+        color: #002147;
+        font-weight: 700;
+        font-size: 28px;
+        margin-top: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+
+    /* Tiêu đề của từng khối chương trình 24px - Màu Navy Logo */
+    .program-title {
+        color: #002147;
+        font-weight: 700;
+        font-size: 24px;
+        margin-bottom: 1.25rem;
+        text-transform: uppercase;
+    }
+
+    /* ĐỒNG NHẤT TOÀN BỘ CHỮ NỘI DUNG LÊN 18PX - TO, RÕ, ĐẸP */
+    .custom-content-body p,
+    .custom-content-body ul li {
+        font-size: 18px !important;
+        line-height: 1.75 !important;
+        color: #475569; /* Màu chữ xám tối cao cấp */
+    }
+
+    /* Định dạng khối Row để tạo khoảng cách đều đặn và căn giữa theo chiều dọc */
+    .zigzag-row {
+        margin-bottom: 6rem;
+        align-items: center; /* Căn giữa ảnh và chữ theo chiều dọc cực kỳ đối xứng */
+    }
+
+    /* Cải tiến khung chứa ảnh: Gọn gàng hơn, tối ưu kích thước */
+    .image-placeholder {
+        background-color: #f8fafc; /* Nền xám xanh nhạt thanh lịch */
+        border: 1px solid #e2e8f0;
+        border-radius: 8px; /* Bo góc mượt mà */
+        overflow: hidden; /* Cắt ảnh thừa nếu có */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5px; /* Tạo khoảng đệm mỏng cho ảnh */
+    }
+
+    /* Ảnh thật được tối ưu hóa: Khống chế kích thước để không bị quá to */
+    .program-img {
+        width: 100%;
+        max-height: 300px; /* KHỐNG CHẾ CHIỀU CAO TỐI ĐA ĐỂ KHÔNG QUÁ TO */
+        object-fit: cover; /* Đảm bảo ảnh không bị méo */
+        border-radius: 6px;
+    }
+
+    /* Khối nút xem chi tiết kiểu mới - Màu Navy Logo, bo góc mượt */
+    .mt-4-brand {
+        margin-top: 2rem !important;
+    }
+
+    .btn-brand-solid {
+        background-color: #002147; /* Màu Xanh Navy chuẩn Logo */
+        color: #ffffff;
+        font-weight: 600;
+        padding: 10px 24px;
+        font-size: 16px;
+        border: 1px solid #002147;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .btn-brand-solid:hover {
+            background-color: #ffffff;
+            color: #002147;
+        }
+</style>
+
+<div class="container mt-4 custom-content-body">
+    <div class="row">
+        <div class="col-12">
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb" style="background: transparent; padding-left: 0; font-size: 16px; margin-bottom: 1rem;">
+                    <li class="breadcrumb-item"><a asp-page="/Index" class="text-decoration-none" style="color: #64748b; font-weight: 600;">TRANG CHỦ</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: #0d6efd; font-weight: 600;">CHƯƠNG TRÌNH ĐÀO TẠO</li>
+                </ol>
+            </nav>
+
+            <h1 class="page-main-title">CHƯƠNG TRÌNH ĐÀO TẠO</h1>
+            
+
+            <div class="row zigzag-row">
+                <div class="col-lg-5 mb-4 mb-lg-0 text-center">
+                    <div class="image-placeholder shadow-sm">
+                        <img src="~/images/dh.jpg" class="program-img" alt="Hệ Đại học MUCE" />
+                    </div>
+                </div>
+                <div class="col-lg-7 ps-lg-5">
+                    <h2 class="program-title">ĐẠI HỌC CHÍNH QUY</h2>
+                    <p style="text-align: justify; margin-bottom: 1.5rem;">
+                        Đào tạo nguồn nhân lực chất lượng cao theo định hướng ứng dụng trong các lĩnh vực cốt lõi như Kỹ thuật Xây dựng, Kiến trúc, Công nghệ thông tin, và Quản trị kinh doanh. Chương trình chú trọng thực hành, phát triển tư duy sáng tạo và khả năng thích ứng tốt với thị trường lao động hiện đại.
+                    </p>
+                    <div class="mt-4-brand">
+                        <a asp-page="/DaoTao/DaiHocChinhQuy" class="btn btn-brand-solid">Xem chi tiết ngành nghề</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row zigzag-row flex-column-reverse flex-lg-row">
+                <div class="col-lg-7 pe-lg-5">
+                    <h2 class="program-title">SAU ĐẠI HỌC (THẠC SĨ)</h2>
+                    <p style="text-align: justify; margin-bottom: 1.5rem;">
+                        Chương trình đào tạo trình độ Thạc sĩ giúp học viên nâng cao kiến thức chuyên môn sâu, phát triển năng lực nghiên cứu độc lập và giải quyết các bài toán kỹ thuật phức tạp trong thực tế quản lý, xây dựng công trình. Đối tượng phù hợp là các kỹ sư, kiến trúc sư và nhà quản lý muốn thăng tiến sự nghiệp.
+                    </p>
+                    <div class="mt-4-brand">
+                        <a asp-page="/DaoTao/CaoHoc" class="btn btn-brand-solid">Thông tin học bổng & điều kiện</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 mb-4 mb-lg-0 text-center">
+                    <div class="image-placeholder shadow-sm">
+                        <img src="~/images/sdh.jpg" class="program-img" alt="Hệ Sau Đại học MUCE" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row zigzag-row">
+                <div class="col-lg-5 mb-4 mb-lg-0 text-center">
+                    <div class="image-placeholder shadow-sm">
+                        <img src="~/images/lt.jpg" class="program-img" alt="Hệ Đào tạo Liên thông MUCE" />
+                    </div>
+                </div>
+                <div class="col-lg-7 ps-lg-5">
+                    <h2 class="program-title">ĐÀO TẠO LIÊN THÔNG</h2>
+                    <p style="text-align: justify; margin-bottom: 1.5rem;">
+                        Tạo điều kiện tối đa cho người học đã tốt nghiệp Cao đẳng, Trung cấp có cơ hội tiếp tục nâng cao trình độ, hoàn thiện văn bằng Cử nhân, Kỹ sư. Lịch học được sắp xếp linh hoạt vào cuối tuần hoặc buổi tối, phù hợp với người vừa học vừa làm mà vẫn đảm bảo chuẩn đầu ra khắt khe.
+                    </p>
+                    <div class="mt-4-brand">
+                        <a asp-page="/DaoTao/VuaLamVuaHoc" class="btn btn-brand-solid">Xem lịch tuyển sinh</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row zigzag-row flex-column-reverse flex-lg-row" style="margin-bottom: 4rem;">
+                <div class="col-lg-7 pe-lg-5">
+                    <h2 class="program-title">HỆ CAO ĐẲNG CHÍNH QUY</h2>
+                    <p style="text-align: justify; margin-bottom: 1.5rem;">
+                        Tập trung tối đa vào kỹ năng nghề nghiệp thực tế, rút ngắn thời gian đào tạo để sinh viên nhanh chóng tham gia vào thị trường lao động. Chương trình liên kết chặt chẽ với các doanh nghiệp xây dựng, công nghệ trên địa bàn thành phố Đà Nẵng, cam kết mang lại cơ hội thực tập và việc làm vững chắc.
+                    </p>
+                    <div class="mt-4-brand">
+                        <a asp-page="/DaoTao/CaoDang" class="btn btn-brand-solid">Các chuyên ngành đào tạo</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 mb-4 mb-lg-0 text-center">
+                    <div class="image-placeholder shadow-sm">
+                        <img src="~/images/cd.jpg" class="program-img" alt="Hệ Cao đẳng MUCE" />
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
